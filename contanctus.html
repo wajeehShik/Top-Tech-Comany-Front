@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>TOP TECH - صفحة طلب تواصل</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#07111f;--bg2:#0a1628;--blue:#3b82f6;--bl:#60a5fa;--white:#fff;--gray:#94a3b8;
+  --glass:rgba(255,255,255,0.04);--gb:rgba(255,255,255,0.08);--bdim:rgba(59,130,246,0.12);
+  --bglow:rgba(59,130,246,0.36);--green:#34d399;--orange:#f59e0b;--font:'Tajawal','Cairo',sans-serif;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--white);font-family:var(--font);overflow-x:hidden;line-height:1.7;cursor:none}
+::-webkit-scrollbar{width:4px}::-webkit-scrollbar-track{background:var(--bg)}::-webkit-scrollbar-thumb{background:linear-gradient(var(--blue),var(--bl));border-radius:4px}
+body::before{content:'';position:fixed;inset:0;z-index:0;background-image:linear-gradient(rgba(59,130,246,0.025) 1px,transparent 1px),linear-gradient(90deg,rgba(59,130,246,0.025) 1px,transparent 1px);background-size:60px 60px;pointer-events:none}
+#cur{width:10px;height:10px;background:var(--blue);border-radius:50%;position:fixed;pointer-events:none;z-index:99999;transition:transform .1s,background .2s;mix-blend-mode:screen}
+#curf{width:34px;height:34px;border:1.5px solid rgba(59,130,246,.5);border-radius:50%;position:fixed;pointer-events:none;z-index:99998;transition:all .14s ease;mix-blend-mode:screen}
+.scanline{position:fixed;inset:0;z-index:99997;pointer-events:none;background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,.012) 2px,rgba(0,0,0,.012) 4px)}
+#ptc{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.42}
+.orb{position:fixed;border-radius:50%;filter:blur(100px);pointer-events:none;z-index:0;animation:floatOrb 14s ease-in-out infinite}
+.o1{width:560px;height:560px;background:rgba(59,130,246,.14);top:-200px;right:-120px}.o2{width:420px;height:420px;background:rgba(96,165,250,.08);bottom:80px;left:-140px;animation-delay:-6s}.o3{width:280px;height:280px;background:rgba(29,78,216,.1);top:48%;left:42%;animation-delay:-3s}
+@keyframes floatOrb{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-46px) scale(1.08)}}
+nav{position:fixed;top:0;width:100%;z-index:1000;padding:18px 60px;display:flex;align-items:center;justify-content:space-between;background:rgba(7,17,31,.5);backdrop-filter:blur(24px) saturate(160%);border-bottom:1px solid var(--gb);transition:all .4s}
+nav.sc{padding:12px 60px;background:rgba(7,17,31,.92)}
+.logo{font-size:1.5rem;font-weight:900;letter-spacing:3px;background:linear-gradient(135deg,#fff 30%,var(--bl));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.nl{display:flex;gap:34px;list-style:none}.nl a{color:var(--gray);text-decoration:none;font-size:.9rem;font-weight:500;transition:color .3s;position:relative}.nl a::after{content:'';position:absolute;bottom:-4px;right:0;width:0;height:1.5px;background:var(--bl);transition:width .3s}.nl a:hover{color:var(--white)}.nl a:hover::after{width:100%}
+.bp{background:linear-gradient(135deg,var(--blue),#1d4ed8);color:var(--white);border:none;padding:11px 24px;border-radius:10px;font-family:var(--font);font-size:.9rem;font-weight:700;cursor:none;transition:all .3s;box-shadow:0 0 20px rgba(59,130,246,.3);position:relative;overflow:hidden}.bp:hover{transform:translateY(-2px);box-shadow:0 0 40px rgba(59,130,246,.58)}
+.bo{background:transparent;color:var(--white);border:1px solid var(--gb);padding:11px 24px;border-radius:10px;font-family:var(--font);font-size:.9rem;font-weight:700;cursor:none;transition:all .3s}.bo:hover{border-color:var(--blue);color:var(--bl);background:var(--bdim)}
+#hero{padding:150px 60px 70px;position:relative;z-index:1}
+.hero-grid{display:grid;grid-template-columns:1.02fr 1fr;gap:32px;align-items:start}
+.badge{display:inline-flex;align-items:center;gap:8px;background:var(--bdim);border:1px solid rgba(59,130,246,.35);color:var(--bl);padding:7px 18px;border-radius:50px;font-size:.82rem;font-weight:700;margin-bottom:28px}.bdot{width:7px;height:7px;background:var(--blue);border-radius:50%;animation:pulse 2s infinite;box-shadow:0 0 8px var(--blue)}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(1.8)}}
+.ht{font-size:clamp(2.2rem,4.2vw,4rem);font-weight:900;line-height:1.2;margin-bottom:22px}.ht .ac{background:linear-gradient(135deg,var(--blue),var(--bl),#93c5fd);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hs{color:var(--gray);font-size:1.02rem;max-width:620px;line-height:1.9;margin-bottom:28px}
+.info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:24px}.info-card{background:var(--glass);border:1px solid var(--gb);border-radius:18px;padding:18px;transition:.3s}.info-card:hover{transform:translateY(-4px);border-color:rgba(59,130,246,.28)}.info-card .t{color:var(--gray);font-size:.78rem;margin-bottom:8px}.info-card .v{font-size:1.05rem;font-weight:800}.info-card .s{color:var(--bl);font-size:.76rem;margin-top:6px}
+.contact-stack{display:flex;flex-direction:column;gap:16px}.contact-point{display:flex;align-items:flex-start;gap:14px;background:var(--glass);border:1px solid var(--gb);border-radius:18px;padding:16px 18px}.contact-icon{width:46px;height:46px;border-radius:14px;background:var(--bdim);border:1px solid rgba(59,130,246,.22);display:flex;align-items:center;justify-content:center;font-size:1.15rem;flex-shrink:0}.contact-point strong{display:block;font-size:.95rem;margin-bottom:3px}.contact-point span{color:var(--gray);font-size:.83rem}
+.form-shell{background:rgba(7,17,31,.85);border:1px solid rgba(59,130,246,.16);border-radius:26px;padding:26px;backdrop-filter:blur(20px);box-shadow:0 30px 80px rgba(0,0,0,.45),0 0 60px rgba(59,130,246,.06);position:relative;overflow:hidden}.form-shell::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(59,130,246,.07),transparent 55%);pointer-events:none}
+.form-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:24px;position:relative;z-index:1}.form-title{font-size:1.18rem;font-weight:900}.form-sub{color:var(--gray);font-size:.85rem;margin-top:6px}.live-chip{display:inline-flex;align-items:center;gap:7px;background:rgba(52,211,153,.1);border:1px solid rgba(52,211,153,.2);color:var(--green);padding:7px 12px;border-radius:999px;font-size:.74rem;font-weight:700}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;position:relative;z-index:1}.field{display:flex;flex-direction:column;gap:8px}.field.full{grid-column:1/-1}.field label{font-size:.84rem;font-weight:700;color:#dbeafe}.field input,.field select,.field textarea{width:100%;background:rgba(255,255,255,.03);border:1px solid var(--gb);color:var(--white);border-radius:16px;padding:15px 16px;font-family:var(--font);font-size:.95rem;outline:none;transition:.25s}.field textarea{min-height:140px;resize:vertical}.field input:focus,.field select:focus,.field textarea:focus{border-color:rgba(59,130,246,.45);box-shadow:0 0 0 4px rgba(59,130,246,.08);background:rgba(255,255,255,.05)}
+.select-chips{display:flex;flex-wrap:wrap;gap:10px}.sc{background:rgba(255,255,255,.03);border:1px solid var(--gb);color:var(--gray);padding:10px 14px;border-radius:999px;font-size:.82rem;font-weight:700;cursor:none;transition:.3s}.sc.active,.sc:hover{background:var(--bdim);border-color:rgba(59,130,246,.35);color:var(--white)}
+.upload-box{border:1px dashed rgba(59,130,246,.34);background:rgba(59,130,246,.04);border-radius:18px;padding:22px;text-align:center;color:var(--gray)}
+.form-actions{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:20px;position:relative;z-index:1}.secure-note{display:flex;align-items:center;gap:10px;color:var(--gray);font-size:.82rem}.secure-note span{width:32px;height:32px;border-radius:10px;background:var(--bdim);display:flex;align-items:center;justify-content:center;border:1px solid rgba(59,130,246,.22)}
+#process{padding:20px 60px 90px;position:relative;z-index:1}.sh{text-align:center;margin-bottom:56px}.stag{display:inline-block;color:var(--bl);font-size:.82rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:14px}.stitle{font-size:clamp(1.8rem,3vw,2.8rem);font-weight:900;margin-bottom:16px}.ssub{color:var(--gray);font-size:1rem;max-width:620px;margin:0 auto}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}.step{background:var(--glass);border:1px solid var(--gb);border-radius:22px;padding:28px 24px;position:relative;overflow:hidden;transition:.35s}.step::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,var(--bdim),transparent);opacity:0;transition:.35s}.step:hover::before{opacity:1}.step:hover{transform:translateY(-6px);border-color:rgba(59,130,246,.34);box-shadow:0 20px 50px rgba(0,0,0,.25)}.step-no{font-size:2.1rem;font-weight:900;color:var(--bl);line-height:1;margin-bottom:16px}.step h3{font-size:1.02rem;margin-bottom:8px}.step p{color:var(--gray);font-size:.87rem;line-height:1.8}
+#faq{padding:0 60px 100px;position:relative;z-index:1}.faq-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:24px}.faq-card,.cta-card{background:var(--glass);border:1px solid var(--gb);border-radius:26px;padding:28px;position:relative;overflow:hidden}.faq-item{padding:18px 0;border-bottom:1px solid rgba(255,255,255,.06)}.faq-item:last-child{border-bottom:none}.faq-item h4{font-size:.98rem;margin-bottom:6px}.faq-item p{color:var(--gray);font-size:.86rem;line-height:1.8}.cta-card{background:linear-gradient(135deg,rgba(59,130,246,.08),transparent 55%,rgba(59,130,246,.05));display:flex;flex-direction:column;justify-content:space-between}.mini-kpis{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:24px}.mk{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);border-radius:18px;padding:18px}.mk .n{font-size:1.6rem;font-weight:900;color:var(--bl)}.mk .l{color:var(--gray);font-size:.82rem;margin-top:6px}
+#wabtn{position:fixed;bottom:32px;left:32px;z-index:9000;width:62px;height:62px;border-radius:50%;background:linear-gradient(135deg,#25D366,#128C7E);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 30px rgba(37,211,102,.5);text-decoration:none;cursor:none;animation:wabounce 2.5s ease-in-out infinite;transition:transform .3s,box-shadow .3s}#wabtn:hover{animation:none;transform:scale(1.18);box-shadow:0 12px 40px rgba(37,211,102,.7)}#wabtn svg{width:30px;height:30px;fill:white}.wtt{position:absolute;left:72px;background:#128C7E;color:white;padding:8px 14px;border-radius:8px;font-size:.81rem;font-weight:600;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .3s;font-family:var(--font)}#wabtn:hover .wtt{opacity:1}
+@keyframes wabounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+footer{padding:60px 60px 30px;border-top:1px solid var(--gb);position:relative;z-index:1}.ft{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:50px;gap:40px}.fb .logo{display:block;margin-bottom:14px}.fd{color:var(--gray);font-size:.88rem;max-width:260px;line-height:1.7}.fsoc{display:flex;gap:12px;margin-top:20px}.sb{width:38px;height:38px;border-radius:10px;background:var(--glass);border:1px solid var(--gb);display:flex;align-items:center;justify-content:center;font-size:.95rem;cursor:none;transition:all .3s;text-decoration:none;color:var(--white)}.sb:hover{background:var(--bdim);border-color:rgba(59,130,246,.4);transform:translateY(-3px)}.flg h4{font-size:.88rem;font-weight:700;margin-bottom:18px;color:var(--gray);letter-spacing:1px}.flg a{display:block;color:var(--gray);text-decoration:none;font-size:.85rem;margin-bottom:12px;transition:all .3s}.flg a:hover{color:var(--bl);transform:translateX(-4px)}.fb2{display:flex;justify-content:space-between;color:var(--gray);font-size:.82rem;padding-top:26px;border-top:1px solid var(--gb);flex-wrap:wrap;gap:12px}
+.reveal{opacity:0;transform:translateY(36px);transition:all .75s ease}.reveal.visible{opacity:1;transform:translateY(0)}
+@media(max-width:1100px){nav,nav.sc{padding:14px 30px}#hero,#process,#faq{padding-right:30px;padding-left:30px}.hero-grid,.faq-grid{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}footer{padding:50px 30px 30px}.info-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:768px){.nl{display:none}#hero{padding-top:130px}.info-grid,.steps,.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}#wabtn{bottom:20px;left:20px;width:54px;height:54px}.ft{flex-direction:column}.form-actions{align-items:stretch}}
+</style>
+</head>
+<body>
+<div class="scanline"></div>
+<div id="cur"></div>
+<div id="curf"></div>
+<canvas id="ptc"></canvas>
+<div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
+<a id="wabtn" href="https://wa.me/966550000000" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg><span class="wtt">راسلنا على واتساب 💬</span></a>
+<nav id="nav">
+  <span class="logo">TOP TECH</span>
+  <ul class="nl">
+    <li><a href="#hero">الصفحة</a></li>
+    <li><a href="#formSection">طلب التواصل</a></li>
+    <li><a href="#process">آلية العمل</a></li>
+    <li><a href="#faq">الأسئلة</a></li>
+  </ul>
+  <button class="bp" id="navCta">ابدأ الطلب</button>
+</nav>
+<section id="hero">
+  <div class="hero-grid">
+    <div class="reveal">
+      <div class="badge"><span class="bdot"></span> تواصل احترافي ✦ بدء مشروع جديد</div>
+      <h1 class="ht">ابدأ <span class="ac">طلب التواصل</span><br>بطريقة تليق بمستوى مشروعك</h1>
+      <p class="hs">صفحة تواصل كاملة بنفس هوية الـ Landing Page، مصممة لتجميع تفاصيل العميل بشكل أنيق وواضح وتحويلها إلى Lead قوي وجاهز للمتابعة.</p>
+      <div class="info-grid">
+        <div class="info-card"><div class="t">زمن الرد</div><div class="v">خلال 24 ساعة</div><div class="s">استجابة سريعة ومنظمة</div></div>
+        <div class="info-card"><div class="t">نوع المشاريع</div><div class="v">Web / Branding / AI</div><div class="s">حلول متكاملة</div></div>
+        <div class="info-card"><div class="t">الاستشارة الأولى</div><div class="v">مجاناً</div><div class="s">لفهم المشروع بدقة</div></div>
+      </div>
+      <div class="contact-stack">
+        <div class="contact-point"><div class="contact-icon">✉️</div><div><strong>البريد الإلكتروني</strong><span>info@toptech.io — للمراسلات الرسمية والطلبات التفصيلية</span></div></div>
+        <div class="contact-point"><div class="contact-icon">💬</div><div><strong>واتساب مباشر</strong><span>+966 55 000 0000 — للتواصل السريع ومناقشة احتياجات المشروع</span></div></div>
+        <div class="contact-point"><div class="contact-icon">⏱️</div><div><strong>آلية المتابعة</strong><span>بعد إرسال النموذج، يتم مراجعة الطلب ثم التواصل معك بخطوة واضحة ومناسبة لنوع مشروعك</span></div></div>
+      </div>
+    </div>
+    <div class="form-shell reveal" id="formSection">
+      <div class="form-head">
+        <div>
+          <div class="form-title">نموذج طلب التواصل</div>
+          <div class="form-sub">املأ البيانات الأساسية لنفهم المشروع ونرتب التواصل بالطريقة المناسبة</div>
+        </div>
+        <div class="live-chip">● متاح الآن</div>
+      </div>
+      <form class="form-grid">
+        <div class="field"><label>الاسم الكامل</label><input type="text" placeholder="اكتب اسمك الكامل" /></div>
+        <div class="field"><label>اسم الشركة / العلامة</label><input type="text" placeholder="اسم الشركة أو المشروع" /></div>
+        <div class="field"><label>البريد الإلكتروني</label><input type="email" placeholder="name@company.com" /></div>
+        <div class="field"><label>رقم الجوال / واتساب</label><input type="text" placeholder="+966 ..." /></div>
+        <div class="field"><label>نوع الخدمة</label><select><option>اختر الخدمة المناسبة</option><option>تطوير موقع / متجر</option><option>هوية بصرية</option><option>تسويق رقمي</option><option>تحسين SEO</option><option>حلول ذكاء اصطناعي</option><option>إنتاج فيديو</option></select></div>
+        <div class="field"><label>الميزانية المتوقعة</label><select><option>اختر النطاق المناسب</option><option>أقل من 5,000$</option><option>5,000$ - 10,000$</option><option>10,000$ - 25,000$</option><option>25,000$+</option></select></div>
+        <div class="field full"><label>الخدمات المطلوبة</label><div class="select-chips"><button type="button" class="sc active">تطوير</button><button type="button" class="sc">تصميم UI/UX</button><button type="button" class="sc">Branding</button><button type="button" class="sc">SEO</button><button type="button" class="sc">Marketing</button><button type="button" class="sc">AI</button></div></div>
+        <div class="field full"><label>نبذة عن المشروع</label><textarea placeholder="اكتب وصفاً مختصراً وواضحاً عن مشروعك، أهدافه، وما الذي تحتاجه من الفريق..."></textarea></div>
+        <div class="field"><label>الوقت المتوقع للبدء</label><select><option>في أقرب وقت</option><option>خلال أسبوع</option><option>خلال شهر</option><option>لاحقاً</option></select></div>
+        <div class="field"><label>طريقة التواصل المفضلة</label><select><option>واتساب</option><option>مكالمة</option><option>بريد إلكتروني</option><option>اجتماع Zoom</option></select></div>
+        <div class="field full"><label>مرفقات أو ملف المشروع</label><div class="upload-box">اسحب الملف هنا أو اضغط لإرفاق Brief / PDF / ملف تعريفي بالمشروع</div></div>
+      </form>
+      <div class="form-actions">
+        <div class="secure-note"><span>🔒</span>بياناتك تعامل بسرية تامة وتستخدم فقط لغرض التواصل ودراسة الطلب</div>
+        <div style="display:flex;gap:12px;flex-wrap:wrap"><button class="bo" type="button">حفظ كمسودة</button><button class="bp" type="button">إرسال الطلب الآن</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="process">
+  <div class="sh reveal">
+    <span class="stag">// آلية العمل</span>
+    <h2 class="stitle">كيف تتم المتابعة بعد إرسال الطلب؟</h2>
+    <p class="ssub">تجربة مرتبة وواضحة من أول تواصل حتى تحديد الخطوة التنفيذية المناسبة لمشروعك.</p>
+  </div>
+  <div class="steps">
+    <div class="step reveal"><div class="step-no">01</div><h3>استلام الطلب</h3><p>نراجع البيانات الأساسية ونحدد نوع المشروع ومتطلباته بشكل أولي.</p></div>
+    <div class="step reveal"><div class="step-no">02</div><h3>تحليل الاحتياج</h3><p>يتم تصنيف الطلب داخلياً وربطه بالتخصص الأنسب داخل الفريق.</p></div>
+    <div class="step reveal"><div class="step-no">03</div><h3>التواصل معك</h3><p>نرتب وسيلة تواصل مناسبة لمناقشة التفاصيل الفنية والتجارية.</p></div>
+    <div class="step reveal"><div class="step-no">04</div><h3>بدء المسار</h3><p>ننتقل إلى العرض المناسب أو جلسة الاستشارة أو مرحلة البدء المباشر.</p></div>
+  </div>
+</section>
+<section id="faq">
+  <div class="faq-grid">
+    <div class="faq-card reveal">
+      <div class="stag" style="display:block;margin-bottom:10px">// FAQ</div>
+      <h2 class="stitle" style="text-align:right;font-size:2rem;margin-bottom:10px">أسئلة شائعة</h2>
+      <div class="faq-item"><h4>هل يجب أن تكون لدي كل تفاصيل المشروع قبل الإرسال؟</h4><p>لا، يكفي وصف واضح للفكرة الحالية، وسيقوم الفريق بمساعدتك في ترتيب التفاصيل المتبقية أثناء التواصل.</p></div>
+      <div class="faq-item"><h4>هل يمكن طلب أكثر من خدمة في نفس النموذج؟</h4><p>نعم، النموذج مصمم ليستوعب أكثر من احتياج، مثل التطوير مع الهوية أو التسويق مع الأتمتة.</p></div>
+      <div class="faq-item"><h4>هل يوجد رد سريع للحالات المستعجلة؟</h4><p>يمكن تحديد أولوية البدء والوقت المتوقع، وسيتم التعامل مع الطلب بما يناسب مدى الاستعجال وطبيعة المشروع.</p></div>
+    </div>
+    <div class="cta-card reveal">
+      <div>
+        <div class="stag" style="display:block;margin-bottom:10px">// جاهزون للتواصل</div>
+        <h2 class="stitle" style="text-align:right;font-size:2rem;margin-bottom:12px">نحوّل طلب التواصل إلى بداية واضحة لمشروع قوي</h2>
+        <p class="ssub" style="text-align:right;max-width:none;margin:0;color:var(--gray)">هذا القسم مناسب جداً لصفحة contact request فعلية، لأنه يجمع بين الرسالة التسويقية والنموذج التنفيذي بدون ما يكسر الهوية البصرية للموقع.</p>
+      </div>
+      <div class="mini-kpis">
+        <div class="mk"><div class="n">24h</div><div class="l">متوسط زمن الرد</div></div>
+        <div class="mk"><div class="n">98%</div><div class="l">وضوح وجودة المتابعة</div></div>
+        <div class="mk"><div class="n">50+</div><div class="l">مشروع تم التعامل معه</div></div>
+        <div class="mk"><div class="n">Premium</div><div class="l">تجربة تواصل احترافية</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+<footer>
+  <div class="ft">
+    <div class="fb"><span class="logo">TOP TECH</span><p class="fd">وكالة رقمية متكاملة تبني منتجات قوية وتحقق نتائج حقيقية لعملائها بأسلوب عصري واحترافي.</p><div class="fsoc"><a href="#" class="sb">𝕏</a><a href="#" class="sb">in</a><a href="#" class="sb">📷</a><a href="https://wa.me/966550000000" class="sb">💬</a></div></div>
+    <div class="flg"><h4>الصفحة</h4><a href="#hero">البداية</a><a href="#formSection">النموذج</a><a href="#process">آلية العمل</a><a href="#faq">الأسئلة</a></div>
+    <div class="flg"><h4>الخدمات</h4><a href="#">تطوير الويب</a><a href="#">التسويق الرقمي</a><a href="#">SEO</a><a href="#">الذكاء الاصطناعي</a></div>
+    <div class="flg"><h4>تواصل معنا</h4><a href="mailto:info@toptech.io">info@toptech.io</a><a href="https://wa.me/966550000000">+966 55 000 0000</a><a href="#">LinkedIn</a><a href="#">Twitter / X</a></div>
+  </div>
+  <div class="fb2"><span>© 2025 TOP TECH. جميع الحقوق محفوظة.</span><span>مصممة بنفس هوية الـ Landing Page</span></div>
+</footer>
+<script>
+$(function(){
+let cx=0,cy=0,fx=0,fy=0;
+$(document).on('mousemove',function(e){cx=e.clientX;cy=e.clientY;$('#cur').css({left:cx-5,top:cy-5});});
+(function follow(){fx+=(cx-fx)*0.12;fy+=(cy-fy)*0.12;$('#curf').css({left:fx-17,top:fy-17});requestAnimationFrame(follow);})();
+$('a,button,input,select,textarea,.sc').on('mouseenter',function(){$('#cur').css({transform:'scale(2.8)',background:'#60a5fa'});$('#curf').css({transform:'scale(1.6)',borderColor:'rgba(96,165,250,0.8)'});}).on('mouseleave',function(){$('#cur').css({transform:'scale(1)',background:'var(--blue)'});$('#curf').css({transform:'scale(1)',borderColor:'rgba(59,130,246,0.5)'});});
+const cv=document.getElementById('ptc'),c=cv.getContext('2d');
+function resize(){cv.width=window.innerWidth;cv.height=window.innerHeight;} resize();$(window).on('resize',resize);
+const pts=Array.from({length:68},()=>({x:Math.random()*cv.width,y:Math.random()*cv.height,vx:(Math.random()-.5)*0.35,vy:(Math.random()-.5)*0.35,r:Math.random()*1.5+0.4,a:Math.random()*0.45+0.08}));
+(function draw(){c.clearRect(0,0,cv.width,cv.height);pts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>cv.width)p.vx*=-1;if(p.y<0||p.y>cv.height)p.vy*=-1;c.beginPath();c.arc(p.x,p.y,p.r,0,Math.PI*2);c.fillStyle=`rgba(96,165,250,${p.a})`;c.fill();});for(let i=0;i<pts.length;i++)for(let j=i+1;j<pts.length;j++){const d=Math.hypot(pts[i].x-pts[j].x,pts[i].y-pts[j].y);if(d<90){c.beginPath();c.moveTo(pts[i].x,pts[i].y);c.lineTo(pts[j].x,pts[j].y);c.strokeStyle=`rgba(59,130,246,${0.07*(1-d/90)})`;c.lineWidth=.5;c.stroke();}}requestAnimationFrame(draw);})();
+$(window).on('scroll',function(){$('#nav').toggleClass('sc',$(this).scrollTop()>60);});
+function rev(){$('.reveal').each(function(){if($(this)[0].getBoundingClientRect().top<window.innerHeight-60)$(this).addClass('visible');});}
+$(window).on('scroll',rev);rev();
+$('a[href^="#"]').on('click',function(e){const h=$(this).attr('href');if(h==='#')return;e.preventDefault();const t=$(h);if(t.length)$('html,body').animate({scrollTop:t.offset().top-80},700);});
+$('#navCta').on('click',function(){$('html,body').animate({scrollTop:$('#formSection').offset().top-80},700);});
+$('.sc').on('click',function(){$(this).toggleClass('active');});
+});
+</script>
+</body>
+</html>

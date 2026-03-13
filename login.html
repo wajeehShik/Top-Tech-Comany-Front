@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>TOP TECH - تسجيل الدخول</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#07111f;--bg2:#0a1628;--surface:#0d1b2d;--surface-2:#10233c;
+  --blue:#3b82f6;--bl:#60a5fa;--bdim:rgba(59,130,246,0.12);--bglow:rgba(59,130,246,0.35);
+  --white:#ffffff;--text:#ffffff;--gray:#94a3b8;--glass:rgba(255,255,255,0.04);--gb:rgba(255,255,255,0.08);
+  --shadow:0 28px 80px rgba(0,0,0,0.52);--nav-bg:rgba(7,17,31,0.5);--nav-bg-solid:rgba(7,17,31,0.92);
+  --card-strong:rgba(7,17,31,0.92);--card-strong-2:rgba(7,17,31,0.97);
+  --grid-line-1:rgba(59,130,246,0.025);--grid-line-2:rgba(59,130,246,0.025);--scanline:rgba(0,0,0,0.012);
+  --success:#34d399;--warning:#f59e0b;--danger:#ef4444;
+  --font:'Tajawal','Cairo',sans-serif;
+}
+body.light-mode{
+  --bg:#f5f9ff;--bg2:#edf4ff;--surface:#ffffff;--surface-2:#f4f8ff;
+  --blue:#2563eb;--bl:#3b82f6;--bdim:rgba(37,99,235,0.08);--bglow:rgba(37,99,235,0.16);
+  --white:#0f172a;--text:#0f172a;--gray:#475569;--glass:rgba(255,255,255,0.74);--gb:rgba(15,23,42,0.08);
+  --shadow:0 24px 60px rgba(15,23,42,0.08);--nav-bg:rgba(255,255,255,0.72);--nav-bg-solid:rgba(255,255,255,0.95);
+  --card-strong:rgba(255,255,255,0.9);--card-strong-2:rgba(255,255,255,0.95);
+  --grid-line-1:rgba(37,99,235,0.04);--grid-line-2:rgba(37,99,235,0.04);--scanline:rgba(255,255,255,0);
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--font);overflow-x:hidden;line-height:1.7;transition:background .35s ease,color .35s ease;min-height:100vh}
+::-webkit-scrollbar{width:4px}::-webkit-scrollbar-track{background:var(--bg)}::-webkit-scrollbar-thumb{background:linear-gradient(var(--blue),var(--bl));border-radius:4px}
+body::before{content:'';position:fixed;inset:0;z-index:0;background-image:linear-gradient(var(--grid-line-1) 1px,transparent 1px),linear-gradient(90deg,var(--grid-line-2) 1px,transparent 1px);background-size:60px 60px;pointer-events:none}
+.scanline{position:fixed;inset:0;z-index:1;pointer-events:none;background:repeating-linear-gradient(0deg,transparent,transparent 2px,var(--scanline) 2px,var(--scanline) 4px)}
+.orb{position:fixed;border-radius:50%;filter:blur(100px);pointer-events:none;z-index:0;animation:floatOrb 14s ease-in-out infinite}.o1{width:600px;height:600px;background:rgba(59,130,246,0.14);top:-200px;right:-150px}.o2{width:420px;height:420px;background:rgba(96,165,250,0.08);bottom:100px;left:-150px;animation-delay:-6s}.o3{width:280px;height:280px;background:rgba(29,78,216,0.1);top:50%;left:45%;animation-delay:-3s}
+@keyframes floatOrb{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-50px) scale(1.08)}}
+nav{position:fixed;top:0;width:100%;z-index:1000;padding:18px 60px;display:flex;align-items:center;justify-content:space-between;background:var(--nav-bg);backdrop-filter:blur(24px) saturate(160%);border-bottom:1px solid var(--gb);transition:all .4s}
+nav.sc{padding:12px 60px;background:var(--nav-bg-solid)}
+.logo{font-size:1.5rem;font-weight:900;letter-spacing:3px;background:linear-gradient(135deg,#fff 10%,var(--bl));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+body.light-mode .logo{background:linear-gradient(135deg,#0f172a 10%,var(--blue));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.nav-actions{display:flex;align-items:center;gap:12px}
+.bo{background:transparent;color:var(--white);border:1px solid var(--gb);padding:11px 18px;border-radius:10px;font-family:var(--font);font-size:.9rem;font-weight:700;transition:all .3s;cursor:pointer}.bo:hover{border-color:var(--blue);color:var(--bl);background:var(--bdim)}
+.bp{background:linear-gradient(135deg,var(--blue),#1d4ed8);color:#fff;border:none;padding:12px 24px;border-radius:12px;font-family:var(--font);font-size:.95rem;font-weight:800;transition:all .3s;box-shadow:0 0 20px rgba(59,130,246,.3);cursor:pointer;position:relative;overflow:hidden}.bp::before{content:'';position:absolute;top:-50%;right:-50%;width:200%;height:200%;background:radial-gradient(circle,rgba(255,255,255,.15) 0%,transparent 60%);opacity:0;transition:opacity .4s}.bp:hover::before{opacity:1}.bp:hover{transform:translateY(-2px);box-shadow:0 0 40px rgba(59,130,246,.55)}
+.theme-btn{min-width:52px}
+.auth-shell{min-height:100vh;display:grid;grid-template-columns:1.05fr .95fr;gap:26px;align-items:center;padding:120px 60px 40px;position:relative;z-index:2}
+.auth-side,.auth-card{background:var(--card-strong);border:1px solid rgba(59,130,246,.18);border-radius:30px;backdrop-filter:blur(20px);box-shadow:var(--shadow);overflow:hidden}
+body.light-mode .auth-side,body.light-mode .auth-card{background:var(--card-strong)}
+.auth-side{padding:34px;position:relative;min-height:640px;display:flex;flex-direction:column;justify-content:space-between}
+.auth-side::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at top right,rgba(96,165,250,.12),transparent 40%)}
+.side-top,.side-bottom{position:relative;z-index:1}
+.badge{display:inline-flex;align-items:center;gap:8px;background:var(--bdim);border:1px solid rgba(59,130,246,.35);color:var(--bl);padding:7px 18px;border-radius:50px;font-size:.82rem;font-weight:700;margin-bottom:24px}
+.dot{width:7px;height:7px;background:var(--blue);border-radius:50%;animation:pulse 2s infinite;box-shadow:0 0 8px var(--blue)}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(1.75)}}
+.side-title{font-size:clamp(2rem,4vw,3.4rem);font-weight:900;line-height:1.15;margin-bottom:18px}.side-title .ac{background:linear-gradient(135deg,var(--blue),var(--bl),#93c5fd);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.side-copy{color:var(--gray);font-size:1rem;max-width:560px;margin-bottom:26px}
+.side-points{display:flex;flex-direction:column;gap:14px}.point{display:flex;align-items:flex-start;gap:12px;background:var(--glass);border:1px solid var(--gb);border-radius:16px;padding:16px 18px;backdrop-filter:blur(14px)}.point-icon{width:42px;height:42px;border-radius:14px;background:var(--bdim);border:1px solid rgba(59,130,246,.18);display:flex;align-items:center;justify-content:center;font-size:1.1rem;color:var(--bl)}.point strong{display:block;font-size:.98rem}.point span{color:var(--gray);font-size:.84rem}
+.side-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:26px}.stat{background:var(--glass);border:1px solid var(--gb);border-radius:18px;padding:18px;backdrop-filter:blur(14px)}.stat .num{font-size:1.6rem;font-weight:900;color:var(--bl)}.stat .lab{color:var(--gray);font-size:.8rem;margin-top:8px}
+.auth-card{padding:34px;display:flex;align-items:center;justify-content:center;min-height:640px;position:relative}
+.auth-card::before{content:'';position:absolute;inset:auto -80px -80px auto;width:240px;height:240px;background:radial-gradient(circle,rgba(59,130,246,.1),transparent 70%)}
+.form-wrap{width:min(100%,470px);position:relative;z-index:1}.mini-logo{display:inline-flex;align-items:center;justify-content:center;width:62px;height:62px;border-radius:20px;background:var(--bdim);border:1px solid rgba(59,130,246,.2);font-size:1.2rem;font-weight:900;color:var(--bl);margin-bottom:18px}.form-title{font-size:2rem;font-weight:900;margin-bottom:10px}.form-sub{color:var(--gray);margin-bottom:26px}
+.form-grid{display:flex;flex-direction:column;gap:16px}.field{display:flex;flex-direction:column;gap:8px}.field label{font-size:.9rem;font-weight:700}.input-wrap{position:relative}.input-wrap input{width:100%;padding:15px 16px 15px 48px;background:var(--glass);border:1px solid var(--gb);border-radius:16px;color:var(--white);font-family:var(--font);font-size:.95rem;outline:none;transition:.3s;backdrop-filter:blur(14px)}.input-wrap input::placeholder{color:var(--gray)}.input-wrap input:focus{border-color:rgba(59,130,246,.45);box-shadow:0 0 0 4px rgba(59,130,246,.08)}.input-icon{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--gray);font-size:1rem}
+.helper-row{display:flex;justify-content:space-between;gap:14px;align-items:center;flex-wrap:wrap;margin-top:2px}.check{display:flex;align-items:center;gap:8px;color:var(--gray);font-size:.88rem}.check input{accent-color:var(--blue)}.link{color:var(--bl);text-decoration:none;font-weight:700;font-size:.88rem}
+.divider{display:flex;align-items:center;gap:12px;margin:8px 0}.divider::before,.divider::after{content:'';height:1px;background:var(--gb);flex:1}.divider span{color:var(--gray);font-size:.84rem}
+.socials{display:grid;grid-template-columns:1fr 1fr;gap:12px}.social-btn{padding:14px 16px;border-radius:16px;border:1px solid var(--gb);background:var(--glass);color:var(--white);font-family:var(--font);font-weight:700;cursor:pointer;transition:.3s}.social-btn:hover{transform:translateY(-2px);border-color:rgba(59,130,246,.28);background:var(--bdim)}
+.submit-note{margin-top:18px;color:var(--gray);font-size:.86rem;text-align:center}.submit-note a{color:var(--bl);text-decoration:none;font-weight:700}
+.trust-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}.trust-chip{padding:10px 14px;border-radius:999px;background:var(--bdim);border:1px solid rgba(59,130,246,.18);color:var(--bl);font-size:.8rem;font-weight:700}
+.floating-card{position:absolute;background:var(--card-strong-2);border:1px solid rgba(59,130,246,.3);border-radius:16px;padding:12px 16px;backdrop-filter:blur(20px);box-shadow:0 8px 30px rgba(0,0,0,.18),0 0 24px var(--bglow);animation:floatCard 4.5s ease-in-out infinite;z-index:3}.fc1{top:24px;left:24px}.fc2{bottom:24px;right:24px;animation-delay:-1.4s}.floating-card .label{color:var(--gray);font-size:.72rem;margin-bottom:4px}.floating-card .value{font-size:1rem;font-weight:900}.floating-card .value.success{color:var(--success)}.floating-card .value.blue{color:var(--bl)}
+@keyframes floatCard{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.reveal{opacity:0;transform:translateY(38px);transition:all .75s ease}.reveal.visible{opacity:1;transform:translateY(0)}
+@media(max-width:1100px){nav,nav.sc{padding:14px 30px}.auth-shell{grid-template-columns:1fr;padding:110px 30px 30px}.auth-side,.auth-card{min-height:auto}.side-stats{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:768px){.auth-shell{padding:100px 20px 24px}.auth-side,.auth-card{padding:22px;border-radius:24px}.side-stats,.socials{grid-template-columns:1fr}.form-title{font-size:1.7rem}.floating-card{display:none}.helper-row{align-items:flex-start}}
+</style>
+</head>
+<body>
+<div class="scanline"></div>
+<div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
+<nav id="nav">
+  <span class="logo">TOP TECH</span>
+  <div class="nav-actions">
+    <button class="bo theme-btn" id="themeToggle" aria-label="تبديل الثيم">🌙</button>
+    <button class="bo">الرجوع للرئيسية</button>
+  </div>
+</nav>
+<main class="auth-shell" style="margin: auto;">
+  <section class="auth-card reveal visible">
+    <div class="form-wrap">
+      <div class="mini-logo">TT</div>
+      <h2 class="form-title">تسجيل الدخول</h2>
+      <p class="form-sub">أدخل بياناتك للوصول إلى لوحة التحكم، المقالات الخاصة، ومساحة إدارة المشاريع.</p>
+      <form class="form-grid">
+        <div class="field">
+          <label for="email">البريد الإلكتروني</label>
+          <div class="input-wrap">
+            <input id="email" type="email" placeholder="name@company.com">
+            <span class="input-icon">✉️</span>
+          </div>
+        </div>
+        <div class="field">
+          <label for="password">كلمة المرور</label>
+          <div class="input-wrap">
+            <input id="password" type="password" placeholder="••••••••••">
+            <span class="input-icon">🔒</span>
+          </div>
+        </div>
+        <div class="helper-row">
+          <label class="check"><input type="checkbox"> <span>تذكرني</span></label>
+          <a href="#" class="link">نسيت كلمة المرور؟</a>
+        </div>
+        <button type="button" class="bp">دخول إلى الحساب</button>
+        <div class="divider"><span>أو</span></div>
+        <div class="socials">
+          <button type="button" class="social-btn">الدخول عبر Google</button>
+          <button type="button" class="social-btn">الدخول عبر LinkedIn</button>
+        </div>
+      </form>
+      <div class="trust-row">
+        <span class="trust-chip">Encrypted Session</span>
+        <span class="trust-chip">Secure Login</span>
+        <span class="trust-chip">Modern Workspace</span>
+      </div>
+      <p class="submit-note">ليس لديك حساب؟ <a href="#">أنشئ حسابًا جديدًا</a></p>
+    </div>
+  </section>
+</main>
+<script>
+$(function(){
+  const savedTheme = localStorage.getItem('theme');
+  function applyTheme(mode){
+    if(mode === 'light'){$('body').addClass('light-mode');$('#themeToggle').text('☀️');}
+    else{$('body').removeClass('light-mode');$('#themeToggle').text('🌙');}
+  }
+  if(savedTheme){applyTheme(savedTheme);} else {applyTheme(window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');}
+  $('#themeToggle').on('click', function(){const next = $('body').hasClass('light-mode') ? 'dark' : 'light'; applyTheme(next); localStorage.setItem('theme', next);});
+  $(window).on('scroll', function(){$('#nav').toggleClass('sc', $(this).scrollTop()>40);});
+  function rev(){$('.reveal').each(function(){if($(this)[0].getBoundingClientRect().top < window.innerHeight-30)$(this).addClass('visible');});}
+  $(window).on('scroll', rev); rev();
+});
+</script>
+</body>
+</html>

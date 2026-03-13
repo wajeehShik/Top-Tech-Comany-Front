@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TOP TECH - FAQ</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  --bg:#07111f;
+  --bg2:#0a1628;
+  --blue:#3b82f6;
+  --bl:#60a5fa;
+  --bdim:rgba(59,130,246,0.12);
+  --bglow:rgba(59,130,246,0.4);
+  --white:#fff;
+  --gray:#94a3b8;
+  --glass:rgba(255,255,255,0.04);
+  --gb:rgba(255,255,255,0.08);
+  --font:'Tajawal','Cairo',sans-serif;
+}
+
+body.light-mode{
+  --bg:#f5f9ff;
+  --bg2:#edf4ff;
+  --white:#0f172a;
+  --gray:#475569;
+  --glass:rgba(255,255,255,0.7);
+  --gb:rgba(15,23,42,0.08);
+}
+
+html{scroll-behavior:smooth}
+
+body{
+  background:var(--bg);
+  color:var(--white);
+  font-family:var(--font);
+  line-height:1.7;
+}
+
+nav{
+position:fixed;
+top:0;
+width:100%;
+z-index:1000;
+padding:18px 60px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+background:rgba(7,17,31,0.6);
+backdrop-filter:blur(24px);
+border-bottom:1px solid var(--gb);
+}
+
+.logo{
+font-size:1.5rem;
+font-weight:900;
+letter-spacing:3px;
+background:linear-gradient(135deg,#fff,var(--bl));
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+.nav-right{
+display:flex;
+gap:12px;
+}
+
+.bp{
+background:linear-gradient(135deg,var(--blue),#1d4ed8);
+color:white;
+border:none;
+padding:10px 22px;
+border-radius:10px;
+font-weight:700;
+cursor:pointer;
+}
+
+.bo{
+background:transparent;
+border:1px solid var(--gb);
+padding:10px 18px;
+border-radius:10px;
+color:var(--white);
+cursor:pointer;
+}
+
+.hero{
+padding:150px 60px 80px;
+text-align:center;
+}
+
+.stag{
+color:var(--bl);
+font-size:.85rem;
+font-weight:700;
+letter-spacing:2px;
+}
+
+.stitle{
+font-size:clamp(2.2rem,4vw,3rem);
+font-weight:900;
+margin:16px 0;
+}
+
+.ssub{
+color:var(--gray);
+max-width:600px;
+margin:auto;
+}
+
+.faq-wrap{
+max-width:900px;
+margin:40px auto;
+padding:0 20px;
+}
+
+.search{
+margin-bottom:30px;
+}
+
+.search input{
+width:100%;
+padding:16px 20px;
+border-radius:14px;
+border:1px solid var(--gb);
+background:var(--glass);
+color:var(--white);
+font-family:var(--font);
+}
+
+.faq-item{
+background:var(--glass);
+border:1px solid var(--gb);
+border-radius:18px;
+margin-bottom:14px;
+overflow:hidden;
+transition:all .3s;
+}
+
+.faq-item:hover{
+border-color:rgba(59,130,246,0.35);
+}
+
+.faq-question{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:20px 22px;
+font-weight:700;
+cursor:pointer;
+}
+
+.faq-icon{
+font-size:1.4rem;
+color:var(--bl);
+transition:.3s;
+}
+
+.faq-answer{
+max-height:0;
+overflow:hidden;
+padding:0 22px;
+color:var(--gray);
+transition:.35s;
+}
+
+.faq-item.active .faq-answer{
+max-height:200px;
+padding:0 22px 18px;
+}
+
+.faq-item.active .faq-icon{
+transform:rotate(45deg);
+}
+
+.cta{
+margin-top:70px;
+text-align:center;
+background:var(--glass);
+border:1px solid var(--gb);
+border-radius:24px;
+padding:40px;
+}
+
+footer{
+margin-top:80px;
+padding:40px 60px;
+border-top:1px solid var(--gb);
+text-align:center;
+color:var(--gray);
+}
+
+@media(max-width:768px){
+.hero{padding:120px 20px 60px}
+nav{padding:14px 20px}
+}
+
+</style>
+</head>
+
+<body>
+
+<nav>
+<div class="logo">TOP TECH</div>
+
+<div class="nav-right">
+<button class="bo" id="themeToggle">🌙</button>
+<button class="bp">ابدأ مشروعك</button>
+</div>
+</nav>
+
+<section class="hero">
+<div class="stag">// FAQ</div>
+<h1 class="stitle">الأسئلة الشائعة</h1>
+<p class="ssub">كل ما تريد معرفته عن خدماتنا التقنية، تطوير المواقع، والحلول الرقمية.</p>
+</section>
+
+<div class="faq-wrap">
+
+<div class="search">
+<input type="text" id="faqSearch" placeholder="ابحث عن سؤال...">
+</div>
+
+<div class="faq-item">
+<div class="faq-question">
+<span>كم يستغرق تنفيذ مشروع موقع كامل؟</span>
+<span class="faq-icon">+</span>
+</div>
+<div class="faq-answer">غالباً يستغرق تنفيذ موقع احترافي بين 2 إلى 6 أسابيع حسب حجم المشروع.</div>
+</div>
+
+<div class="faq-item">
+<div class="faq-question">
+<span>هل يمكن تطوير منصة SaaS مخصصة؟</span>
+<span class="faq-icon">+</span>
+</div>
+<div class="faq-answer">نعم نقوم ببناء منصات SaaS كاملة باستخدام أحدث التقنيات.</div>
+</div>
+
+<div class="faq-item">
+<div class="faq-question">
+<span>هل تقدمون دعم بعد إطلاق المشروع؟</span>
+<span class="faq-icon">+</span>
+</div>
+<div class="faq-answer">نعم نقدم خطط دعم وصيانة مستمرة لضمان استقرار المشروع.</div>
+</div>
+
+<div class="faq-item">
+<div class="faq-question">
+<span>هل يمكن دمج الذكاء الاصطناعي في المشروع؟</span>
+<span class="faq-icon">+</span>
+</div>
+<div class="faq-answer">يمكننا دمج Chatbots وأنظمة أتمتة وتحليل بيانات باستخدام AI.</div>
+</div>
+
+<div class="faq-item">
+<div class="faq-question">
+<span>هل يمكن ربط الموقع مع بوابات الدفع؟</span>
+<span class="faq-icon">+</span>
+</div>
+<div class="faq-answer">نعم يمكن ربط الموقع مع Stripe و PayPal وبوابات الدفع المحلية.</div>
+</div>
+
+<div class="cta">
+<h2>لم تجد سؤالك؟</h2>
+<p style="color:var(--gray)">تواصل معنا وسنجيب على جميع استفساراتك.</p>
+<button class="bp">تواصل معنا</button>
+</div>
+
+</div>
+
+<footer>
+© 2026 TOP TECH — جميع الحقوق محفوظة
+</footer>
+
+<script>
+
+$('.faq-question').on('click',function(){
+let item=$(this).parent()
+$('.faq-item').not(item).removeClass('active')
+item.toggleClass('active')
+})
+
+$('#faqSearch').on('keyup',function(){
+let value=$(this).val().toLowerCase()
+$('.faq-item').filter(function(){
+$(this).toggle($(this).text().toLowerCase().indexOf(value)>-1)
+})
+})
+
+const savedTheme=localStorage.getItem('theme')
+
+if(savedTheme==='light'){
+$('body').addClass('light-mode')
+}
+
+$('#themeToggle').on('click',function(){
+$('body').toggleClass('light-mode')
+const mode=$('body').hasClass('light-mode')?'light':'dark'
+localStorage.setItem('theme',mode)
+})
+</script>
+`</body>
+</html>

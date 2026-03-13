@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TOP TECH - Departments Dashboard</title>
+  <script src="js/jquery.js"></script>
+  <meta name="csrf-token" content="{{ csrf_token() }}">
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+    :root{
+      --bg:#07111f;
+      --bg2:#0a1628;
+      --surface:#0d1b2d;
+      --surface-2:#10233c;
+      --blue:#3b82f6;
+      --bl:#60a5fa;
+      --bdim:rgba(59,130,246,0.12);
+      --bglow:rgba(59,130,246,0.35);
+      --white:#ffffff;
+      --text:#ffffff;
+      --gray:#94a3b8;
+      --glass:rgba(255,255,255,0.04);
+      --gb:rgba(255,255,255,0.08);
+      --shadow:0 28px 80px rgba(0,0,0,0.5);
+      --nav-bg:rgba(7,17,31,0.55);
+      --nav-bg-solid:rgba(7,17,31,0.92);
+      --card-strong:rgba(7,17,31,0.92);
+      --card-strong-2:rgba(7,17,31,0.97);
+      --grid-line-1:rgba(59,130,246,0.025);
+      --grid-line-2:rgba(59,130,246,0.025);
+      --scanline:rgba(0,0,0,0.012);
+      --success:#34d399;
+      --warning:#f59e0b;
+      --danger:#ef4444;
+      --sidebar-w:290px;
+      --header-h:88px;
+      --font:'Tajawal','Cairo',sans-serif;
+    }
+
+    body.light-mode{
+      --bg:#f5f9ff;
+      --bg2:#edf4ff;
+      --surface:#ffffff;
+      --surface-2:#f4f8ff;
+      --white:#0f172a;
+      --text:#0f172a;
+      --gray:#475569;
+      --glass:rgba(255,255,255,0.74);
+      --gb:rgba(15,23,42,0.08);
+      --shadow:0 24px 60px rgba(15,23,42,0.08);
+      --nav-bg:rgba(255,255,255,0.78);
+      --nav-bg-solid:rgba(255,255,255,0.95);
+      --card-strong:rgba(255,255,255,0.9);
+      --card-strong-2:rgba(255,255,255,0.96);
+      --grid-line-1:rgba(37,99,235,0.04);
+      --grid-line-2:rgba(37,99,235,0.04);
+      --scanline:rgba(255,255,255,0);
+    }
+
+    html{scroll-behavior:smooth}
+    body{
+      background:var(--bg);
+      color:var(--text);
+      font-family:var(--font);
+      overflow-x:hidden;
+      line-height:1.7;
+      transition:background .35s ease,color .35s ease;
+      scrollbar-width:thin;
+      scrollbar-color:rgba(96,165,250,.55) rgba(255,255,255,.03);
+    }
+
+    body::before{
+      content:'';
+      position:fixed;
+      inset:0;
+      z-index:0;
+      background-image:linear-gradient(var(--grid-line-1) 1px,transparent 1px),linear-gradient(90deg,var(--grid-line-2) 1px,transparent 1px);
+      background-size:60px 60px;
+      pointer-events:none;
+    }
+
+    .scanline{
+      position:fixed;
+      inset:0;
+      z-index:1;
+      pointer-events:none;
+      background:repeating-linear-gradient(0deg,transparent,transparent 2px,var(--scanline) 2px,var(--scanline) 4px);
+    }
+
+    .orb{
+      position:fixed;
+      border-radius:50%;
+      filter:blur(100px);
+      pointer-events:none;
+      z-index:0;
+      animation:floatOrb 14s ease-in-out infinite;
+    }
+    .o1{width:520px;height:520px;background:rgba(59,130,246,0.14);top:-180px;right:-140px}
+    .o2{width:420px;height:420px;background:rgba(96,165,250,0.08);bottom:80px;left:-120px;animation-delay:-6s}
+    .o3{width:260px;height:260px;background:rgba(29,78,216,0.1);top:42%;left:42%;animation-delay:-3s}
+    @keyframes floatOrb{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-50px) scale(1.08)}}
+
+    .app-shell{position:relative;z-index:2;min-height:100vh}
+
+    .sidebar{
+      position:fixed;
+      top:0;
+      right:0;
+      bottom:0;
+      width:var(--sidebar-w);
+      background:var(--nav-bg);
+      backdrop-filter:blur(24px) saturate(160%);
+      border-left:1px solid var(--gb);
+      padding:22px 18px;
+      display:flex;
+      flex-direction:column;
+      gap:18px;
+      z-index:30;
+      overflow-y:auto;
+    }
+
+    .brand{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      padding:8px 10px 18px 10px;
+      border-bottom:1px solid var(--gb);
+    }
+
+    .logo{
+      font-size:1.45rem;
+      font-weight:900;
+      letter-spacing:3px;
+      background:linear-gradient(135deg,#fff 10%,var(--bl));
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+      background-clip:text;
+    }
+
+    body.light-mode .logo{
+      background:linear-gradient(135deg,#0f172a 10%,var(--blue));
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+      background-clip:text;
+    }
+
+    .logo-mark{
+      width:44px;height:44px;border-radius:16px;
+      background:var(--bdim);
+      border:1px solid rgba(59,130,246,0.18);
+      display:flex;align-items:center;justify-content:center;
+      color:var(--bl);font-weight:900;
+    }
+
+    .workspace-card,.department-form-card,.department-list-card,.stat-card,.modal-box{
+      background:var(--glass);
+      border:1px solid var(--gb);
+      border-radius:24px;
+      backdrop-filter:blur(18px);
+      box-shadow:var(--shadow);
+    }
+
+    .workspace-card{padding:18px}
+    .workspace-card h3{font-size:1rem;font-weight:800;margin-bottom:8px}
+    .workspace-card p{color:var(--gray);font-size:.84rem}
+
+    .workspace-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+    .ws-item{
+      background:rgba(255,255,255,0.03);
+      border:1px solid rgba(255,255,255,0.05);
+      border-radius:14px;
+      padding:12px;
+    }
+
+    .ws-item strong{display:block;color:var(--bl);font-size:1.05rem}
+    .ws-item span{color:var(--gray);font-size:.78rem}
+
+    .nav-section{display:flex;flex-direction:column;gap:8px}
+    .nav-label{color:var(--gray);font-size:.78rem;font-weight:700;padding:0 12px 6px}
+
+    .nav-item{
+      display:flex;align-items:center;justify-content:space-between;gap:10px;
+      padding:14px;border-radius:16px;color:var(--gray);text-decoration:none;
+      border:1px solid transparent;transition:.3s;
+    }
+    .nav-item .left{display:flex;align-items:center;gap:12px}
+    .nav-item .icon{
+      width:38px;height:38px;border-radius:12px;
+      background:rgba(255,255,255,0.03);
+      border:1px solid rgba(255,255,255,0.05);
+      display:flex;align-items:center;justify-content:center;
+    }
+    .nav-item.active,.nav-item:hover{background:var(--bdim);color:var(--white);border-color:rgba(59,130,246,0.18)}
+    .nav-item small{color:var(--gray);font-size:.75rem}
+
+    .profile-card{
+      margin-top:auto;
+      background:var(--card-strong);
+      border:1px solid var(--gb);
+      border-radius:22px;
+      padding:16px;
+      display:flex;align-items:center;gap:12px;
+    }
+
+    .avatar{
+      width:48px;height:48px;border-radius:50%;
+      background:linear-gradient(135deg,var(--blue),var(--bl));
+      display:flex;align-items:center;justify-content:center;
+      font-weight:900;color:white;
+      flex-shrink:0;
+    }
+
+    .content-wrap{
+      margin-right:var(--sidebar-w);
+      min-height:100vh;
+      padding:18px 18px 24px;
+    }
+
+    .app-header{
+      height:var(--header-h);
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:18px;
+      background:var(--nav-bg);
+      border:1px solid var(--gb);
+      border-radius:24px;
+      padding:16px 18px;
+      backdrop-filter:blur(18px);
+      position:sticky;
+      top:16px;
+      z-index:25;
+    }
+
+    .header-left{display:flex;align-items:center;gap:14px;flex:1;min-width:0}
+    .header-right{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+
+    .search{position:relative;flex:1;min-width:240px;max-width:500px}
+    .search span{
+      position:absolute;left:14px;top:50%;transform:translateY(-50%);
+      color:var(--gray);font-size:1rem;
+    }
+
+    .search input,.form-input,.form-textarea,.form-select{
+      width:100%;
+      padding:14px 16px;
+      background:var(--glass);
+      border:1px solid var(--gb);
+      border-radius:16px;
+      color:var(--white);
+      font-family:var(--font);
+      outline:none;
+      transition:.25s;
+    }
+
+    .search input{padding-left:44px}
+    .search input::placeholder,.form-input::placeholder,.form-textarea::placeholder{color:var(--gray)}
+    .search input:focus,.form-input:focus,.form-textarea:focus,.form-select:focus{
+      border-color:rgba(59,130,246,.35);
+      box-shadow:0 0 0 4px rgba(59,130,246,.08);
+    }
+
+    .header-breadcrumb{display:flex;flex-direction:column;gap:2px}
+    .header-breadcrumb strong{font-size:1rem;font-weight:800}
+    .header-breadcrumb span{color:var(--gray);font-size:.8rem}
+
+    .icon-btn,.bp,.bo,.danger-btn{
+      font-family:var(--font);
+      transition:.25s;
+      cursor:pointer;
+    }
+
+    .icon-btn{
+      width:50px;height:50px;border-radius:16px;
+      border:1px solid var(--gb);
+      background:var(--glass);
+      color:var(--white);
+      display:flex;align-items:center;justify-content:center;
+      font-size:1.08rem;
+      backdrop-filter:blur(14px);
+    }
+
+    .bo{
+      background:transparent;color:var(--white);
+      border:1px solid var(--gb);padding:13px 16px;border-radius:14px;
+    }
+
+    .bo:hover{border-color:var(--blue);color:var(--bl);background:var(--bdim)}
+
+    .bp{
+      background:linear-gradient(135deg,var(--blue),#1d4ed8);
+      color:#fff;border:none;padding:13px 20px;border-radius:14px;
+      font-weight:800;box-shadow:0 0 20px rgba(59,130,246,.25);
+    }
+
+    .bp:hover{transform:translateY(-2px);box-shadow:0 0 34px rgba(59,130,246,.45)}
+
+    .danger-btn{
+      background:rgba(239,68,68,.12);
+      color:var(--danger);
+      border:1px solid rgba(239,68,68,.2);
+      padding:13px 16px;
+      border-radius:14px;
+    }
+
+    .danger-btn:hover{background:rgba(239,68,68,.18)}
+
+    .page-title{
+      display:flex;justify-content:space-between;align-items:flex-start;gap:18px;flex-wrap:wrap;
+      margin:26px 4px 18px;
+    }
+
+    .page-title h1{font-size:1.75rem;font-weight:900;margin-bottom:4px}
+    .page-title p{color:var(--gray);font-size:.92rem}
+
+    .layout-grid{
+      display:grid;
+      grid-template-columns:380px 1fr;
+      gap:24px;
+      align-items:start;
+    }
+
+    .department-form-card,.department-list-card{padding:24px}
+    .card-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+    .card-head h3{font-size:1.1rem;font-weight:900}
+    .card-head p{color:var(--gray);font-size:.82rem}
+
+    .form-grid{display:grid;gap:14px}
+    .form-group label{
+      display:block;
+      margin-bottom:8px;
+      font-size:.88rem;
+      font-weight:700;
+      color:var(--white);
+    }
+
+    .inline-actions{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+    }
+
+    .stats-grid{
+      display:grid;
+      grid-template-columns:repeat(3,minmax(0,1fr));
+      gap:16px;
+      margin-bottom:18px;
+    }
+
+    .stat-card{
+      padding:18px;
+      border-radius:22px;
+    }
+
+    .stat-card .value{
+      font-size:1.8rem;
+      font-weight:900;
+      color:var(--bl);
+      line-height:1;
+      margin-bottom:8px;
+    }
+
+    .stat-card .label{
+      color:var(--gray);
+      font-size:.82rem;
+    }
+
+    .department-toolbar{
+      display:flex;
+      gap:12px;
+      flex-wrap:wrap;
+      margin-bottom:16px;
+    }
+
+    .department-toolbar .search{
+      max-width:none;
+      flex:1;
+      min-width:220px;
+    }
+
+    .department-items{
+      display:grid;
+      gap:14px;
+    }
+
+    .department-item{
+      background:rgba(255,255,255,.03);
+      border:1px solid var(--gb);
+      border-radius:22px;
+      padding:18px;
+      transition:.25s;
+    }
+
+    .department-item:hover{
+      border-color:rgba(59,130,246,.24);
+      transform:translateY(-2px);
+    }
+
+    .department-top{
+      display:flex;
+      justify-content:space-between;
+      align-items:flex-start;
+      gap:16px;
+      margin-bottom:12px;
+      flex-wrap:wrap;
+    }
+
+    .department-title{
+      font-size:1rem;
+      font-weight:900;
+      line-height:1.5;
+      margin-bottom:6px;
+    }
+
+    .department-meta{
+      color:var(--gray);
+      font-size:.82rem;
+      margin-bottom:12px;
+    }
+
+    .department-projects{
+      color:var(--white);
+      font-size:.95rem;
+      margin-bottom:16px;
+    }
+
+    .department-actions{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+    }
+
+    .mini-btn{
+      padding:10px 14px;
+      border-radius:12px;
+      border:1px solid var(--gb);
+      background:var(--glass);
+      color:var(--white);
+      cursor:pointer;
+      font-family:var(--font);
+      font-weight:700;
+      transition:.2s;
+    }
+
+    .mini-btn:hover{
+      background:var(--bdim);
+      border-color:rgba(59,130,246,.24);
+      color:var(--bl);
+    }
+
+    .mini-btn.delete{
+      color:var(--danger);
+      border-color:rgba(239,68,68,.18);
+      background:rgba(239,68,68,.08);
+    }
+
+    .mini-btn.delete:hover{
+      background:rgba(239,68,68,.14);
+    }
+
+    .badge-status{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:7px 12px;
+      border-radius:999px;
+      font-size:.75rem;
+      font-weight:800;
+    }
+
+    .badge-status.active{
+      background:rgba(52,211,153,.12);
+      color:var(--success);
+    }
+
+    .badge-status.hidden{
+      background:rgba(245,158,11,.12);
+      color:var(--warning);
+    }
+
+    .empty-state{
+      text-align:center;
+      padding:30px 20px;
+      color:var(--gray);
+      border:1px dashed var(--gb);
+      border-radius:22px;
+    }
+
+    .modal{
+      position:fixed;
+      inset:0;
+      background:rgba(0,0,0,.45);
+      display:none;
+      align-items:center;
+      justify-content:center;
+      z-index:120;
+      padding:20px;
+    }
+
+    .modal.active{display:flex}
+
+    .modal-box{
+      width:min(520px,100%);
+      padding:24px;
+      background:var(--card-strong-2);
+    }
+
+    .modal-box h3{
+      margin-bottom:10px;
+      font-size:1.15rem;
+      font-weight:900;
+    }
+
+    .modal-box p{
+      color:var(--gray);
+      margin-bottom:18px;
+      font-size:.9rem;
+    }
+
+    .modal-actions{
+      display:flex;
+      justify-content:flex-end;
+      gap:10px;
+      flex-wrap:wrap;
+    }
+
+    @media(max-width:1200px){
+      .layout-grid{grid-template-columns:1fr}
+      .stats-grid{grid-template-columns:1fr}
+    }
+
+    @media(max-width:1100px){
+      :root{--sidebar-w:100%}
+      .sidebar{position:relative;width:100%;height:auto;border-left:none;border-bottom:1px solid var(--gb)}
+      .content-wrap{margin-right:0;padding:16px}
+      .app-header{position:relative;top:0;height:auto;flex-direction:column;align-items:stretch}
+      .header-left,.header-right{width:100%}
+      .search{max-width:none}
+    }
+
+    @media(max-width:768px){
+      .content-wrap{padding:14px}
+      .sidebar{padding:18px 14px}
+      .department-top,.inline-actions,.modal-actions,.department-actions{flex-direction:column}
+      .mini-btn,.bp,.bo,.danger-btn{width:100%}
+    }
+  </style>
+</head>
+<body>
+  <div class="scanline"></div>
+  <div class="orb o1"></div>
+  <div class="orb o2"></div>
+  <div class="orb o3"></div>
+
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div>
+          <div class="logo">TOP TECH</div>
+          <small style="color:var(--gray)">Departments Dashboard</small>
+        </div>
+        <div class="logo-mark">TT</div>
+      </div>
+
+      <div class="workspace-card">
+        <h3>إدارة الأقسام</h3>
+        <p>واجهة مخصصة لإضافة وتعديل وحذف الأقسام مع عدد المشاريع وحالة كل قسم بنفس الهوية البصرية للمشروع.</p>
+        <div class="workspace-stats">
+          <div class="ws-item"><strong id="sidebarDepartmentCount">0</strong><span>إجمالي الأقسام</span></div>
+          <div class="ws-item"><strong id="sidebarActiveCount">0</strong><span>الأقسام النشطة</span></div>
+        </div>
+      </div>
+
+      <div class="nav-section">
+        <div class="nav-label">الإدارة</div>
+        <a href="#" class="nav-item"><div class="left"><div class="icon">🏠</div><div><strong>Dashboard</strong><br><small>نظرة عامة</small></div></div><small>01</small></a>
+        <a href="#" class="nav-item active"><div class="left"><div class="icon">🗂️</div><div><strong>Departments</strong><br><small>إدارة الأقسام</small></div></div><small id="navDepartmentCount">00</small></a>
+        <a href="#" class="nav-item"><div class="left"><div class="icon">📁</div><div><strong>Projects</strong><br><small>إدارة المشاريع</small></div></div><small>12</small></a>
+        <a href="#" class="nav-item"><div class="left"><div class="icon">👥</div><div><strong>Clients</strong><br><small>العملاء</small></div></div><small>120</small></a>
+      </div>
+
+      <div class="profile-card">
+        <div class="avatar">BO</div>
+        <div>
+          <strong>Boshra Osama</strong>
+          <span>Administrator</span>
+        </div>
+      </div>
+    </aside>
+
+    <div class="content-wrap">
+      <header class="app-header">
+        <div class="header-left">
+          <div class="header-breadcrumb">
+            <strong>إدارة الأقسام</strong>
+            <span>إضافة وتعديل وحذف وعرض الأقسام بطريقة حديثة</span>
+          </div>
+          <div class="search">
+            <span>🔎</span>
+            <input type="text" id="globalSearch" placeholder="ابحث عن قسم...">
+          </div>
+        </div>
+
+        <div class="header-right">
+          <button class="icon-btn" id="themeToggle" aria-label="تبديل الثيم">🌙</button>
+          <button class="bp" id="openCreateModal">إضافة قسم جديد</button>
+        </div>
+      </header>
+
+      <section class="page-title">
+        <div>
+          <h1>Departments Management</h1>
+          <p>صفحة كاملة لإدارة الأقسام وعدد المشاريع وحالة كل قسم، ومجهزة للربط بالـ AJAX مباشرة.</p>
+        </div>
+      </section>
+
+      <div class="layout-grid">
+        <section class="department-form-card">
+          <div class="card-head">
+            <div>
+              <h3 id="formTitle">إضافة قسم جديد</h3>
+              <p>املئي البيانات ثم احفظي القسم مباشرة.</p>
+            </div>
+          </div>
+
+          <form id="departmentForm" class="form-grid">
+            <input type="hidden" id="departmentId" name="id">
+
+            <div class="form-group">
+              <label for="departmentName">اسم القسم</label>
+              <input type="text" id="departmentName" name="name" class="form-input" placeholder="مثال: قسم تطوير المواقع">
+            </div>
+
+            <div class="form-group">
+              <label for="projectCount">عدد المشاريع</label>
+              <input type="number" id="projectCount" name="projects_count" min="0" class="form-input" placeholder="مثال: 12">
+            </div>
+
+            <div class="form-group">
+              <label for="status">الحالة</label>
+              <select id="status" name="status" class="form-select">
+                <option value="active">نشط</option>
+                <option value="hidden">مخفي</option>
+              </select>
+            </div>
+
+            <div class="inline-actions">
+              <button type="submit" class="bp" id="submitBtn">حفظ القسم</button>
+              <button type="button" class="bo" id="resetForm">تفريغ النموذج</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="department-list-card">
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="value" id="totalDepartments">0</div>
+              <div class="label">إجمالي الأقسام</div>
+            </div>
+            <div class="stat-card">
+              <div class="value" id="activeDepartments">0</div>
+              <div class="label">الأقسام النشطة</div>
+            </div>
+            <div class="stat-card">
+              <div class="value" id="totalProjects">0</div>
+              <div class="label">إجمالي المشاريع</div>
+            </div>
+          </div>
+
+          <div class="card-head">
+            <div>
+              <h3>قائمة الأقسام</h3>
+              <p>يمكنكِ البحث، التعديل، والحذف مباشرة.</p>
+            </div>
+          </div>
+
+          <div class="department-toolbar">
+            <div class="search">
+              <span>🔎</span>
+              <input type="text" id="departmentSearch" placeholder="ابحث داخل الأقسام...">
+            </div>
+
+            <select id="statusFilter" class="form-select" style="max-width:180px">
+              <option value="">كل الحالات</option>
+              <option value="active">نشط</option>
+              <option value="hidden">مخفي</option>
+            </select>
+          </div>
+
+          <div id="departmentList" class="department-items"></div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="deleteModal">
+    <div class="modal-box">
+      <h3>تأكيد الحذف</h3>
+      <p>هل أنتِ متأكدة من حذف هذا القسم؟ لا يمكن التراجع بعد التنفيذ.</p>
+      <div class="modal-actions">
+        <button class="bo" id="cancelDelete">إلغاء</button>
+        <button class="danger-btn" id="confirmDelete">نعم، احذف</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    $(function () {
+      let departments = [
+        {
+          id: 1,
+          name: "قسم تطوير المواقع",
+          projects_count: 14,
+          status: "active",
+          created_at: "2026-05-10"
+        },
+        {
+          id: 2,
+          name: "قسم تصميم UI/UX",
+          projects_count: 9,
+          status: "active",
+          created_at: "2026-05-11"
+        },
+        {
+          id: 3,
+          name: "قسم الهوية البصرية",
+          projects_count: 5,
+          status: "hidden",
+          created_at: "2026-05-12"
+        }
+      ];
+
+      let deleteId = null;
+
+      const API = {
+        list: "/admin/departments",
+        store: "/admin/departments",
+        update: function(id){ return "/admin/departments/" + id; },
+        destroy: function(id){ return "/admin/departments/" + id; }
+      };
+
+      const csrfToken = $('meta[name="csrf-token"]').attr('content');
+
+      function applyTheme(mode){
+        if(mode === 'light'){
+          $('body').addClass('light-mode');
+          $('#themeToggle').text('☀️');
+        } else {
+          $('body').removeClass('light-mode');
+          $('#themeToggle').text('🌙');
+        }
+      }
+
+      const savedTheme = localStorage.getItem('theme');
+      if(savedTheme){
+        applyTheme(savedTheme);
+      } else {
+        applyTheme(window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+      }
+
+      $('#themeToggle').on('click', function(){
+        const next = $('body').hasClass('light-mode') ? 'dark' : 'light';
+        applyTheme(next);
+        localStorage.setItem('theme', next);
+      });
+
+      function escapeHtml(text) {
+        return $('<div>').text(text || '').html();
+      }
+
+      function formatStatus(status){
+        if(status === 'active'){
+          return '<span class="badge-status active">● نشط</span>';
+        }
+        return '<span class="badge-status hidden">● مخفي</span>';
+      }
+
+      function updateStats(items){
+        const total = items.length;
+        const active = items.filter(item => item.status === 'active').length;
+        const totalProjects = items.reduce((sum, item) => sum + Number(item.projects_count || 0), 0);
+
+        $('#totalDepartments').text(total);
+        $('#activeDepartments').text(active);
+        $('#totalProjects').text(totalProjects);
+        $('#sidebarDepartmentCount').text(total);
+        $('#sidebarActiveCount').text(active);
+        $('#navDepartmentCount').text(String(total).padStart(2, '0'));
+      }
+
+      function getFilteredDepartments(){
+        const keyword = ($('#departmentSearch').val() || $('#globalSearch').val() || '').toLowerCase().trim();
+        const status = $('#statusFilter').val();
+
+        return departments.filter(item => {
+          const matchesKeyword = !keyword || item.name.toLowerCase().includes(keyword);
+          const matchesStatus = !status || item.status === status;
+          return matchesKeyword && matchesStatus;
+        });
+      }
+
+      function renderDepartments(){
+        const filtered = getFilteredDepartments();
+        updateStats(departments);
+
+        if(!filtered.length){
+          $('#departmentList').html(`
+            <div class="empty-state">
+              <strong style="display:block;font-size:1rem;margin-bottom:8px">لا توجد نتائج</strong>
+              <span>جرّبي تعديل البحث أو إضافة قسم جديد.</span>
+            </div>
+          `);
+          return;
+        }
+
+        let html = '';
+        filtered.forEach(item => {
+          html += `
+            <div class="department-item" data-id="${item.id}">
+              <div class="department-top">
+                <div>
+                  <div class="department-title">${escapeHtml(item.name)}</div>
+                  <div class="department-meta">تاريخ الإضافة: ${escapeHtml(item.created_at || '-')}</div>
+                </div>
+                <div>${formatStatus(item.status)}</div>
+              </div>
+
+              <div class="department-projects">
+                عدد المشاريع: <strong>${escapeHtml(String(item.projects_count))}</strong>
+              </div>
+
+              <div class="department-actions">
+                <button class="mini-btn editDepartment" data-id="${item.id}">تعديل</button>
+                <button class="mini-btn toggleStatus" data-id="${item.id}">
+                  ${item.status === 'active' ? 'إخفاء' : 'تفعيل'}
+                </button>
+                <button class="mini-btn delete deleteDepartment" data-id="${item.id}">حذف</button>
+              </div>
+            </div>
+          `;
+        });
+
+        $('#departmentList').html(html);
+      }
+
+      function resetForm(){
+        $('#departmentForm')[0].reset();
+        $('#departmentId').val('');
+        $('#formTitle').text('إضافة قسم جديد');
+        $('#submitBtn').text('حفظ القسم');
+        $('#status').val('active');
+      }
+
+      function fillForm(item){
+        $('#departmentId').val(item.id);
+        $('#departmentName').val(item.name);
+        $('#projectCount').val(item.projects_count);
+        $('#status').val(item.status);
+        $('#formTitle').text('تعديل القسم');
+        $('#submitBtn').text('تحديث القسم');
+        $('html, body').animate({ scrollTop: 0 }, 350);
+      }
+
+      function showDeleteModal(id){
+        deleteId = id;
+        $('#deleteModal').addClass('active');
+      }
+
+      function hideDeleteModal(){
+        deleteId = null;
+        $('#deleteModal').removeClass('active');
+      }
+
+      renderDepartments();
+
+      $('#departmentSearch, #globalSearch').on('input', function(){
+        const value = $(this).val();
+        $('#departmentSearch, #globalSearch').not(this).val(value);
+        renderDepartments();
+      });
+
+      $('#statusFilter').on('change', renderDepartments);
+      $('#resetForm').on('click', resetForm);
+
+      $('#openCreateModal').on('click', function(){
+        resetForm();
+        $('#departmentName').focus();
+      });
+
+      $(document).on('click', '.editDepartment', function(){
+        const id = Number($(this).data('id'));
+        const item = departments.find(d => d.id === id);
+        if(item) fillForm(item);
+      });
+
+      $(document).on('click', '.toggleStatus', function(){
+        const id = Number($(this).data('id'));
+        const item = departments.find(d => d.id === id);
+        if(!item) return;
+
+        item.status = item.status === 'active' ? 'hidden' : 'active';
+        renderDepartments();
+
+        /*
+        AJAX status update example:
+        $.ajax({
+          url: API.update(id),
+          method: "PUT",
+          headers: { 'X-CSRF-TOKEN': csrfToken },
+          data: { status: item.status },
+          success: function(response) {},
+          error: function(xhr) {
+            console.error(xhr.responseText);
+          }
+        });
+        */
+      });
+
+      $(document).on('click', '.deleteDepartment', function(){
+        const id = Number($(this).data('id'));
+        showDeleteModal(id);
+      });
+
+      $('#cancelDelete').on('click', hideDeleteModal);
+      $('#deleteModal').on('click', function(e){
+        if(e.target.id === 'deleteModal') hideDeleteModal();
+      });
+
+      $('#confirmDelete').on('click', function(){
+        if(!deleteId) return;
+
+        departments = departments.filter(item => item.id !== deleteId);
+        renderDepartments();
+        resetForm();
+        hideDeleteModal();
+
+        /*
+        AJAX delete example:
+        $.ajax({
+          url: API.destroy(deleteId),
+          method: "DELETE",
+          headers: { 'X-CSRF-TOKEN': csrfToken },
+          success: function(response) {},
+          error: function(xhr) {
+            console.error(xhr.responseText);
+          }
+        });
+        */
+      });
+
+      $('#departmentForm').on('submit', function(e){
+        e.preventDefault();
+
+        const id = $('#departmentId').val();
+        const name = $('#departmentName').val().trim();
+        const projects_count = $('#projectCount').val().trim();
+        const status = $('#status').val();
+
+        if(!name || projects_count === ''){
+          alert('يرجى تعبئة اسم القسم وعدد المشاريع');
+          return;
+        }
+
+        if(id){
+          const index = departments.findIndex(item => item.id == id);
+          if(index !== -1){
+            departments[index] = {
+              ...departments[index],
+              name,
+              projects_count: Number(projects_count),
+              status
+            };
+          }
+
+          /*
+          AJAX update example:
+          $.ajax({
+            url: API.update(id),
+            method: "PUT",
+            headers: { 'X-CSRF-TOKEN': csrfToken },
+            data: {
+              name: name,
+              projects_count: projects_count,
+              status: status
+            },
+            success: function(response) {},
+            error: function(xhr) {
+              console.error(xhr.responseText);
+            }
+          });
+          */
+        } else {
+          const newItem = {
+            id: Date.now(),
+            name,
+            projects_count: Number(projects_count),
+            status,
+            created_at: new Date().toISOString().slice(0, 10)
+          };
+
+          departments.unshift(newItem);
+
+          /*
+          AJAX store example:
+          $.ajax({
+            url: API.store,
+            method: "POST",
+            headers: { 'X-CSRF-TOKEN': csrfToken },
+            data: {
+              name: name,
+              projects_count: projects_count,
+              status: status
+            },
+            success: function(response) {},
+            error: function(xhr) {
+              console.error(xhr.responseText);
+            }
+          });
+          */
+        }
+
+        renderDepartments();
+        resetForm();
+      });
+
+      function loadDepartmentsAjax(){
+        /*
+        $.ajax({
+          url: API.list,
+          method: "GET",
+          success: function(response){
+            // departments = response.data;
+            // renderDepartments();
+          },
+          error: function(xhr){
+            console.error(xhr.responseText);
+          }
+        });
+        */
+      }
+
+      // loadDepartmentsAjax();
+    });
+  </script>
+</body>
+</html>

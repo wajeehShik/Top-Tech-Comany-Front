@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TOP TECH Dashboard</title>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+  <script src="js/jquery.js"></script>
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+    :root{
+      --bg:#07111f;
+      --bg2:#0a1628;
+      --surface:#0d1b2d;
+      --surface-2:#10233c;
+      --blue:#3b82f6;
+      --bl:#60a5fa;
+      --bdim:rgba(59,130,246,0.12);
+      --bglow:rgba(59,130,246,0.35);
+      --white:#ffffff;
+      --text:#ffffff;
+      --gray:#94a3b8;
+      --glass:rgba(255,255,255,0.04);
+      --gb:rgba(255,255,255,0.08);
+      --shadow:0 28px 80px rgba(0,0,0,0.5);
+      --nav-bg:rgba(7,17,31,0.55);
+      --nav-bg-solid:rgba(7,17,31,0.92);
+      --card-strong:rgba(7,17,31,0.92);
+      --card-strong-2:rgba(7,17,31,0.97);
+      --grid-line-1:rgba(59,130,246,0.025);
+      --grid-line-2:rgba(59,130,246,0.025);
+      --scanline:rgba(0,0,0,0.012);
+      --success:#34d399;
+      --warning:#f59e0b;
+      --danger:#ef4444;
+      --sidebar-w:290px;
+      --header-h:88px;
+      --font:'Tajawal','Cairo',sans-serif;
+    }
+
+    body.light-mode{
+      --bg:#f5f9ff;
+      --bg2:#edf4ff;
+      --surface:#ffffff;
+      --surface-2:#f4f8ff;
+      --white:#0f172a;
+      --text:#0f172a;
+      --gray:#475569;
+      --glass:rgba(255,255,255,0.74);
+      --gb:rgba(15,23,42,0.08);
+      --shadow:0 24px 60px rgba(15,23,42,0.08);
+      --nav-bg:rgba(255,255,255,0.78);
+      --nav-bg-solid:rgba(255,255,255,0.95);
+      --card-strong:rgba(255,255,255,0.9);
+      --card-strong-2:rgba(255,255,255,0.96);
+      --grid-line-1:rgba(37,99,235,0.04);
+      --grid-line-2:rgba(37,99,235,0.04);
+      --scanline:rgba(255,255,255,0);
+    }
+
+    html{scroll-behavior:smooth}
+    body{
+      background:var(--bg);
+      color:var(--text);
+      font-family:var(--font);
+      overflow-x:hidden;
+      line-height:1.7;
+      transition:background .35s ease,color .35s ease;
+      scrollbar-width:thin;
+      scrollbar-color:rgba(96,165,250,.55) rgba(255,255,255,.03);
+    }
+    ::-webkit-scrollbar{width:10px;height:10px}
+    ::-webkit-scrollbar-track{background:rgba(255,255,255,.03)}
+    ::-webkit-scrollbar-thumb{background:linear-gradient(180deg,rgba(96,165,250,.9),rgba(59,130,246,.75));border-radius:999px;border:2px solid transparent;background-clip:padding-box}
+    ::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,rgba(147,197,253,.95),rgba(59,130,246,.9));border:2px solid transparent;background-clip:padding-box}
+    ::-webkit-scrollbar-corner{background:transparent}
+
+    .sidebar,.table-wrap,.dropdown-menu{scrollbar-width:thin;scrollbar-color:rgba(96,165,250,.5) rgba(255,255,255,.02)}
+    .sidebar::-webkit-scrollbar,.table-wrap::-webkit-scrollbar,.dropdown-menu::-webkit-scrollbar{width:8px;height:8px}
+    .sidebar::-webkit-scrollbar-track,.table-wrap::-webkit-scrollbar-track,.dropdown-menu::-webkit-scrollbar-track{background:rgba(255,255,255,.02);border-radius:999px}
+    .sidebar::-webkit-scrollbar-thumb,.table-wrap::-webkit-scrollbar-thumb,.dropdown-menu::-webkit-scrollbar-thumb{background:linear-gradient(180deg,rgba(96,165,250,.85),rgba(59,130,246,.7));border-radius:999px}
+
+    body::before{
+      content:'';
+      position:fixed;
+      inset:0;
+      z-index:0;
+      background-image:linear-gradient(var(--grid-line-1) 1px,transparent 1px),linear-gradient(90deg,var(--grid-line-2) 1px,transparent 1px);
+      background-size:60px 60px;
+      pointer-events:none;
+    }
+    .scanline{
+      position:fixed;
+      inset:0;
+      z-index:1;
+      pointer-events:none;
+      background:repeating-linear-gradient(0deg,transparent,transparent 2px,var(--scanline) 2px,var(--scanline) 4px);
+    }
+    .orb{
+      position:fixed;
+      border-radius:50%;
+      filter:blur(100px);
+      pointer-events:none;
+      z-index:0;
+      animation:floatOrb 14s ease-in-out infinite;
+    }
+    .o1{width:520px;height:520px;background:rgba(59,130,246,0.14);top:-180px;right:-140px}
+    .o2{width:420px;height:420px;background:rgba(96,165,250,0.08);bottom:80px;left:-120px;animation-delay:-6s}
+    .o3{width:260px;height:260px;background:rgba(29,78,216,0.1);top:42%;left:42%;animation-delay:-3s}
+    @keyframes floatOrb{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-50px) scale(1.08)}}
+
+    .app-shell{position:relative;z-index:2;min-height:100vh}
+
+    /* Sidebar */
+    .sidebar{
+      position:fixed;
+      top:0;
+      right:0;
+      bottom:0;
+      width:var(--sidebar-w);
+      background:var(--nav-bg);
+      backdrop-filter:blur(24px) saturate(160%);
+      border-left:1px solid var(--gb);
+      padding:22px 18px;
+      display:flex;
+      flex-direction:column;
+      gap:18px;
+      z-index:30;
+      overflow-y:auto;
+    }
+    .brand{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      padding:8px 10px 18px 10px;
+      border-bottom:1px solid var(--gb);
+    }
+    .logo{
+      font-size:1.45rem;
+      font-weight:900;
+      letter-spacing:3px;
+      background:linear-gradient(135deg,#fff 10%,var(--bl));
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+      background-clip:text;
+    }
+    body.light-mode .logo{
+      background:linear-gradient(135deg,#0f172a 10%,var(--blue));
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+      background-clip:text;
+    }
+    .logo-mark{
+      width:44px;height:44px;border-radius:16px;
+      background:var(--bdim);
+      border:1px solid rgba(59,130,246,0.18);
+      display:flex;align-items:center;justify-content:center;
+      color:var(--bl);font-weight:900;
+    }
+    .workspace-card{
+      background:var(--glass);
+      border:1px solid var(--gb);
+      border-radius:22px;
+      padding:18px;
+      backdrop-filter:blur(14px);
+    }
+    .workspace-card h3{font-size:1rem;font-weight:800;margin-bottom:8px}
+    .workspace-card p{color:var(--gray);font-size:.84rem}
+    .workspace-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+    .ws-item{
+      background:rgba(255,255,255,0.03);
+      border:1px solid rgba(255,255,255,0.05);
+      border-radius:14px;
+      padding:12px;
+    }
+    body.light-mode .ws-item{background:rgba(255,255,255,0.65);border-color:rgba(15,23,42,0.05)}
+    .ws-item strong{display:block;color:var(--bl);font-size:1.05rem}
+    .ws-item span{color:var(--gray);font-size:.78rem}
+    .nav-section{display:flex;flex-direction:column;gap:8px}
+    .nav-label{color:var(--gray);font-size:.78rem;font-weight:700;padding:0 12px 6px}
+    .nav-item{
+      display:flex;align-items:center;justify-content:space-between;gap:10px;
+      padding:14px;border-radius:16px;color:var(--gray);text-decoration:none;
+      border:1px solid transparent;transition:.3s;
+    }
+    .nav-item .left{display:flex;align-items:center;gap:12px}
+    .nav-item .icon{
+      width:38px;height:38px;border-radius:12px;
+      background:rgba(255,255,255,0.03);
+      border:1px solid rgba(255,255,255,0.05);
+      display:flex;align-items:center;justify-content:center;
+    }
+    body.light-mode .nav-item .icon{background:rgba(255,255,255,0.6);border-color:rgba(15,23,42,0.05)}
+    .nav-item.active,.nav-item:hover{background:var(--bdim);color:var(--white);border-color:rgba(59,130,246,0.18)}
+    .nav-item small{color:var(--gray);font-size:.75rem}
+    .profile-card{
+      margin-top:auto;
+      background:var(--card-strong);
+      border:1px solid var(--gb);
+      border-radius:22px;
+      padding:16px;
+      display:flex;align-items:center;gap:12px;
+      box-shadow:var(--shadow);
+    }
+    .avatar{
+      width:48px;height:48px;border-radius:50%;
+      background:linear-gradient(135deg,var(--blue),var(--bl));
+      display:flex;align-items:center;justify-content:center;
+      font-weight:900;color:white;
+      flex-shrink:0;
+    }
+    .profile-card strong{display:block}
+    .profile-card span{display:block;color:var(--gray);font-size:.8rem}
+
+    /* Main layout */
+    .content-wrap{
+      margin-right:var(--sidebar-w);
+      min-height:100vh;
+      padding:18px 18px 24px;
+    }
+
+    /* Header */
+    .app-header{
+      height:var(--header-h);
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:18px;
+      background:var(--nav-bg);
+      border:1px solid var(--gb);
+      border-radius:24px;
+      padding:16px 18px;
+      backdrop-filter:blur(18px);
+      position:sticky;
+      top:16px;
+      z-index:25;
+      box-shadow:0 10px 40px rgba(0,0,0,0.08);
+    }
+    .header-left{display:flex;align-items:center;gap:14px;flex:1;min-width:0}
+    .header-right{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+    .search{position:relative;flex:1;min-width:240px;max-width:500px}
+    .search span{
+      position:absolute;left:14px;top:50%;transform:translateY(-50%);
+      color:var(--gray);font-size:1rem;
+    }
+    .search input{
+      width:100%;padding:14px 16px 14px 44px;
+      background:var(--glass);
+      border:1px solid var(--gb);
+      border-radius:16px;
+      color:var(--white);
+      font-family:var(--font);
+      outline:none;
+    }
+    .search input::placeholder{color:var(--gray)}
+
+    .header-breadcrumb{display:flex;flex-direction:column;gap:2px}
+    .header-breadcrumb strong{font-size:1rem;font-weight:800}
+    .header-breadcrumb span{color:var(--gray);font-size:.8rem}
+
+    .icon-btn,.bp,.bo,.user-btn{
+      font-family:var(--font);
+      transition:.25s;
+      cursor:pointer;
+    }
+    .icon-btn{
+      width:50px;height:50px;border-radius:16px;
+      border:1px solid var(--gb);
+      background:var(--glass);
+      color:var(--white);
+      display:flex;align-items:center;justify-content:center;
+      position:relative;font-size:1.08rem;
+      backdrop-filter:blur(14px);
+    }
+    .icon-btn:hover{transform:translateY(-2px);border-color:rgba(59,130,246,0.24);background:var(--bdim);color:var(--bl)}
+    .notif-dot{
+      position:absolute;top:11px;right:11px;width:9px;height:9px;border-radius:50%;
+      background:var(--danger);box-shadow:0 0 0 3px rgba(239,68,68,0.16);
+    }
+    .bo{
+      background:transparent;color:var(--white);
+      border:1px solid var(--gb);padding:13px 16px;border-radius:14px;
+    }
+    .bo:hover{border-color:var(--blue);color:var(--bl);background:var(--bdim)}
+    .bp{
+      background:linear-gradient(135deg,var(--blue),#1d4ed8);
+      color:#fff;border:none;padding:13px 20px;border-radius:14px;
+      font-weight:800;box-shadow:0 0 20px rgba(59,130,246,.25);
+    }
+    .bp:hover{transform:translateY(-2px);box-shadow:0 0 34px rgba(59,130,246,.45)}
+
+    .dropdown{position:relative}
+    .dropdown-menu{
+      position:absolute;
+      top:calc(100% + 10px);
+      left:0;
+      min-width:320px;
+      background:var(--card-strong-2);
+      border:1px solid var(--gb);
+      border-radius:22px;
+      padding:12px;
+      box-shadow:var(--shadow);
+      backdrop-filter:blur(20px);
+      opacity:0;
+      visibility:hidden;
+      transform:translateY(10px);
+      transition:.22s;
+      z-index:50;
+    }
+    .dropdown.open .dropdown-menu{opacity:1;visibility:visible;transform:translateY(0)}
+    .dropdown-head{
+      display:flex;justify-content:space-between;align-items:center;
+      padding:8px 10px 12px;
+      border-bottom:1px solid var(--gb);
+      margin-bottom:8px;
+    }
+    .dropdown-head strong{font-size:.95rem}
+    .dropdown-head small{color:var(--gray)}
+    .dropdown-item{
+      display:block;padding:12px 10px;border-radius:14px;text-decoration:none;color:inherit;
+      transition:.2s;
+    }
+    .dropdown-item:hover{background:var(--bdim)}
+    .dropdown-item strong{display:block;font-size:.9rem;line-height:1.4}
+    .dropdown-item span{display:block;color:var(--gray);font-size:.78rem;margin-top:4px}
+
+    .user-btn{
+      display:flex;align-items:center;gap:12px;padding:8px 12px;
+      background:var(--glass);border:1px solid var(--gb);border-radius:18px;
+      color:var(--white);backdrop-filter:blur(14px);
+    }
+    .user-btn:hover{border-color:rgba(59,130,246,0.24);background:var(--bdim)}
+    .user-avatar{
+      width:42px;height:42px;border-radius:50%;
+      background:linear-gradient(135deg,var(--blue),var(--bl));
+      display:flex;align-items:center;justify-content:center;
+      font-weight:900;color:#fff;flex-shrink:0;
+    }
+    .user-meta strong{display:block;font-size:.9rem;line-height:1.1}
+    .user-meta span{display:block;color:var(--gray);font-size:.76rem;margin-top:4px}
+    .user-caret{color:var(--gray);font-size:1rem}
+    .notification-menu{left:auto;right:0}
+    .user-menu{left:auto;right:0;min-width:280px}
+
+    /* Body */
+    .page-title{
+      display:flex;justify-content:space-between;align-items:flex-start;gap:18px;flex-wrap:wrap;
+      margin:26px 4px 18px;
+    }
+    .page-title h1{font-size:1.75rem;font-weight:900;margin-bottom:4px}
+    .page-title p{color:var(--gray);font-size:.92rem}
+
+    .hero-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(320px,.85fr);gap:24px}
+    .hero-panel,.quick-panel,.stats-card,.table-card,.feedback-card,.kanban-card,.mini-card,.chart-card{
+      background:var(--glass);
+      border:1px solid var(--gb);
+      border-radius:28px;
+      backdrop-filter:blur(18px);
+    }
+    .hero-panel{padding:28px;position:relative;overflow:hidden;box-shadow:var(--shadow)}
+    .hero-panel::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at top right,rgba(96,165,250,.12),transparent 45%)}
+    .hero-panel .badge{display:inline-flex;align-items:center;gap:8px;background:var(--bdim);border:1px solid rgba(59,130,246,.35);color:var(--bl);padding:7px 18px;border-radius:50px;font-size:.82rem;font-weight:700;margin-bottom:24px;position:relative;z-index:1}
+    .hero-panel h2{font-size:clamp(2rem,3vw,2.7rem);font-weight:900;line-height:1.2;margin-bottom:14px;position:relative;z-index:1}
+    .hero-panel h2 .ac{background:linear-gradient(135deg,var(--blue),var(--bl),#93c5fd);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+    .hero-panel p{color:var(--gray);max-width:700px;position:relative;z-index:1}
+    .hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px;position:relative;z-index:1}
+    .hero-chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px;position:relative;z-index:1}
+    .hero-chips span{padding:10px 14px;border-radius:999px;background:var(--glass);border:1px solid var(--gb);color:var(--gray);font-size:.8rem}
+
+    .quick-panel{padding:22px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-content:start}
+    .mini-card{padding:18px;border-radius:22px}
+    .mini-card .label{color:var(--gray);font-size:.8rem;margin-bottom:10px}
+    .mini-card .value{font-size:1.55rem;font-weight:900;color:var(--bl);line-height:1}
+    .mini-card .sub{color:var(--gray);font-size:.78rem;margin-top:8px}
+
+    .stats-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:24px}
+    .stats-card{padding:22px;transition:.3s}
+    .stats-card:hover{transform:translateY(-6px);border-color:rgba(59,130,246,.28)}
+    .stats-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+    .stats-head .icon{width:48px;height:48px;border-radius:16px;background:var(--bdim);border:1px solid rgba(59,130,246,.18);display:flex;align-items:center;justify-content:center;color:var(--bl);font-size:1.1rem}
+    .pill{padding:6px 10px;border-radius:999px;font-size:.74rem;font-weight:800}
+    .pill.up{background:rgba(52,211,153,.12);color:var(--success)}
+    .pill.warn{background:rgba(245,158,11,.12);color:var(--warning)}
+    .pill.down{background:rgba(239,68,68,.12);color:var(--danger)}
+    .stats-value{font-size:2rem;font-weight:900;line-height:1;margin-bottom:8px}
+    .stats-label{color:var(--gray);font-size:.86rem}
+    .stats-foot{margin-top:14px;color:var(--gray);font-size:.78rem}
+
+    .row-2{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:24px;margin-top:24px}
+    .table-card,.feedback-card,.kanban-card,.chart-card{padding:24px}
+    .card-head{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:20px}
+    .card-head h3{font-size:1.15rem;font-weight:800}
+    .card-head p{color:var(--gray);font-size:.82rem}
+    .filter-tabs{display:flex;gap:10px;flex-wrap:wrap}
+    .filter-tabs button{background:var(--glass);border:1px solid var(--gb);color:var(--gray);padding:10px 14px;border-radius:999px;font-family:var(--font);font-weight:700;cursor:pointer}
+    .filter-tabs button.active,.filter-tabs button:hover{background:var(--bdim);border-color:rgba(59,130,246,.24);color:var(--white)}
+
+    .table-wrap{overflow:auto}
+    table{width:100%;border-collapse:collapse;min-width:760px}
+    th,td{text-align:right;padding:15px 10px;border-bottom:1px solid var(--gb);font-size:.9rem}
+    th{color:var(--gray);font-weight:700}
+    td strong{font-size:.92rem}
+    .project-meta{display:flex;align-items:center;gap:12px}
+    .project-badge{width:42px;height:42px;border-radius:14px;background:var(--bdim);border:1px solid rgba(59,130,246,.18);display:flex;align-items:center;justify-content:center;color:var(--bl);font-weight:900}
+    .status{padding:8px 12px;border-radius:999px;font-size:.75rem;font-weight:800;display:inline-flex;align-items:center;gap:8px}
+    .status.active{background:rgba(52,211,153,.12);color:var(--success)}
+    .status.review{background:rgba(245,158,11,.12);color:var(--warning)}
+    .status.pending{background:rgba(59,130,246,.12);color:var(--bl)}
+    .progress{height:8px;background:rgba(255,255,255,.05);border-radius:999px;overflow:hidden;min-width:120px}
+    body.light-mode .progress{background:rgba(15,23,42,.06)}
+    .progress span{display:block;height:100%;border-radius:999px;background:linear-gradient(135deg,var(--blue),var(--bl))}
+    .action-link{color:var(--bl);text-decoration:none;font-weight:700}
+
+    .feedback-list{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+    .feedback-card{padding:20px;border-radius:24px}
+    .feedback-stars{color:#fbbf24;font-size:1rem;margin-bottom:14px;letter-spacing:2px}
+    .feedback-card p{color:var(--gray);font-size:.9rem;line-height:1.85;margin-bottom:20px}
+    .feedback-user{display:flex;align-items:center;gap:12px}
+    .feedback-user .avatar{width:42px;height:42px}
+    .feedback-user span{display:block;color:var(--gray);font-size:.78rem}
+
+    .row-3{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:24px;margin-top:24px}
+    .kanban-columns{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .kanban-col{background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.04);border-radius:22px;padding:14px}
+    body.light-mode .kanban-col{background:rgba(255,255,255,.6);border-color:rgba(15,23,42,.05)}
+    .kanban-col h4{font-size:.95rem;font-weight:800;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center}
+    .kanban-col h4 span{color:var(--gray);font-size:.78rem}
+    .task{background:var(--glass);border:1px solid var(--gb);border-radius:18px;padding:14px;margin-bottom:12px}
+    .task strong{display:block;margin-bottom:6px}
+    .task p{color:var(--gray);font-size:.8rem;margin-bottom:10px}
+    .task .meta{display:flex;justify-content:space-between;gap:10px;color:var(--gray);font-size:.75rem}
+
+    .chart-panel{display:grid;grid-template-columns:1fr 320px;gap:18px}
+    .chart-box{background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.04);border-radius:22px;padding:18px;display:flex;flex-direction:column;justify-content:space-between}
+    body.light-mode .chart-box{background:rgba(255,255,255,.6);border-color:rgba(15,23,42,.05)}
+    .bars{height:240px;display:flex;align-items:flex-end;gap:12px;padding-top:30px}
+    .bar{flex:1;border-radius:16px 16px 8px 8px;background:linear-gradient(180deg,var(--bl),var(--blue));position:relative;min-width:36px;box-shadow:0 0 24px rgba(59,130,246,.18)}
+    .bar::after{content:attr(data-value);position:absolute;top:-26px;left:50%;transform:translateX(-50%);font-size:.75rem;color:var(--gray)}
+    .bar-labels{display:flex;gap:12px;margin-top:14px}
+    .bar-labels span{flex:1;text-align:center;color:var(--gray);font-size:.78rem}
+    .side-metrics{display:flex;flex-direction:column;gap:14px}
+    .metric{background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.04);border-radius:20px;padding:18px}
+    body.light-mode .metric{background:rgba(255,255,255,.6);border-color:rgba(15,23,42,.05)}
+    .metric .value{font-size:1.5rem;font-weight:900;color:var(--bl);margin-bottom:8px}
+    .metric .label{color:var(--gray);font-size:.82rem}
+    .metric .trend{margin-top:10px;font-size:.75rem;color:var(--success);font-weight:700}
+
+    .reveal{opacity:0;transform:translateY(32px);transition:all .75s ease}
+    .reveal.visible{opacity:1;transform:translateY(0)}
+
+    @media(max-width:1320px){
+      .stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .row-2,.row-3,.chart-panel,.hero-grid{grid-template-columns:1fr}
+      .feedback-list,.kanban-columns{grid-template-columns:1fr}
+    }
+
+    @media(max-width:1100px){
+      :root{--sidebar-w:100%}
+      .sidebar{position:relative;width:100%;height:auto;border-left:none;border-bottom:1px solid var(--gb)}
+      .content-wrap{margin-right:0;padding:16px}
+      .app-header{position:relative;top:0;height:auto;flex-direction:column;align-items:stretch}
+      .header-left,.header-right{width:100%}
+      .search{max-width:none}
+    }
+
+    @media(max-width:768px){
+      .content-wrap{padding:14px}
+      .sidebar{padding:18px 14px}
+      .quick-panel,.stats-grid,.feedback-list,.kanban-columns,.hero-grid,.row-2,.row-3,.chart-panel{grid-template-columns:1fr}
+      .card-head,.hero-actions{width:100%}
+      .header-right{display:grid;grid-template-columns:1fr 50px 50px;gap:10px;align-items:center}
+      .header-right .dropdown:last-of-type{grid-column:1 / -1}
+      .header-right .bp{grid-column:1 / -1;width:100%}
+      .dropdown-menu{left:auto;right:0;min-width:260px}
+      .user-btn{width:100%;justify-content:flex-start}
+      .table-wrap{overflow-x:auto}
+    }
+  </style>
+</head>
+<body>
+  <div class="scanline"></div>
+  <div class="orb o1"></div>
+  <div class="orb o2"></div>
+  <div class="orb o3"></div>
+
+  <div class="app-shell">
+    <aside class="sidebar reveal visible">
+      <div class="brand">
+        <div>
+          <div class="logo">TOP TECH</div>
+          <small style="color:var(--gray)">Admin Dashboard</small>
+        </div>
+        <div class="logo-mark">TT</div>
+      </div>
+
+      <div class="workspace-card">
+        <h3>مساحة التحكم الرئيسية</h3>
+        <p>لوحة احترافية لإدارة المشاريع، العملاء، المقالات، والتقييمات بنفس النمط البصري للموقع.</p>
+        <div class="workspace-stats">
+          <div class="ws-item"><strong>45</strong><span>مشروع نشط</span></div>
+          <div class="ws-item"><strong>4.9</strong><span>متوسط التقييم</span></div>
+        </div>
+      </div>
+
+      <div class="nav-section">
+        <div class="nav-label">الإدارة</div>
+        <a href="#" class="nav-item active"><div class="left"><div class="icon">🏠</div><div><strong>Dashboard</strong><br><small>نظرة عامة</small></div></div><small>01</small></a>
+        <a href="#" class="nav-item"><div class="left"><div class="icon">📁</div><div><strong>Projects</strong><br><small>إدارة المشاريع</small></div></div><small>12</small></a>
+        <a href="#" class="nav-item"><div class="left"><div class="icon">👥</div><div><strong>Clients</strong><br><small>العملاء</small></div></div><small>120</small></a>
+        <a href="#" class="nav-item"><div class="left"><div class="icon">⭐</div><div><strong>Testimonials</strong><br><small>آراء العملاء</small></div></div><small>26</small></a>
+        <a href="#" class="nav-item"><div class="left"><div class="icon">✍️</div><div><strong>Blog</strong><br><small>المقالات</small></div></div><small>84</small></a>
+      </div>
+
+      <div class="nav-section">
+        <div class="nav-label">الأدوات</div>
+        <a href="#" class="nav-item"><div class="left"><div class="icon">📩</div><div><strong>Messages</strong><br><small>الرسائل</small></div></div><small>18</small></a>
+        <a href="#" class="nav-item"><div class="left"><div class="icon">📊</div><div><strong>Analytics</strong><br><small>التحليلات</small></div></div><small>Live</small></a>
+        <a href="#" class="nav-item"><div class="left"><div class="icon">⚙️</div><div><strong>Settings</strong><br><small>الإعدادات</small></div></div><small>•••</small></a>
+      </div>
+
+      <div class="profile-card">
+        <div class="avatar">BO</div>
+        <div>
+          <strong>Boshra Osama</strong>
+          <span>Administrator</span>
+        </div>
+      </div>
+    </aside>
+
+    <div class="content-wrap">
+      <header class="app-header reveal visible">
+        <div class="header-left">
+          <div class="header-breadcrumb">
+            <strong>لوحة التحكم</strong>
+            <span>نظرة عامة على المشاريع، العملاء، والتفاعل</span>
+          </div>
+          <div class="search">
+            <span>🔎</span>
+            <input type="text" placeholder="ابحث عن مشروع أو عميل أو تقرير...">
+          </div>
+        </div>
+
+        <div class="header-right">
+          <div class="dropdown notification-dropdown">
+            <button class="icon-btn dropdown-toggle" aria-label="الإشعارات">
+              <span class="notif-dot"></span>🔔
+            </button>
+            <div class="dropdown-menu notification-menu">
+              <div class="dropdown-head">
+                <strong>الإشعارات</strong>
+                <small>3 جديد</small>
+              </div>
+              <a href="#" class="dropdown-item">
+                <div>
+                  <strong>تم إرسال مشروع جديد</strong>
+                  <span>منذ 8 دقائق</span>
+                </div>
+              </a>
+              <a href="#" class="dropdown-item">
+                <div>
+                  <strong>عميل أضاف تقييمًا جديدًا</strong>
+                  <span>منذ 21 دقيقة</span>
+                </div>
+              </a>
+              <a href="#" class="dropdown-item">
+                <div>
+                  <strong>تم تحديث حالة مشروع Nova</strong>
+                  <span>منذ ساعة</span>
+                </div>
+              </a>
+            </div>
+          </div>
+
+          <button class="icon-btn" id="themeToggle" aria-label="تبديل الثيم">🌙</button>
+
+          <div class="dropdown user-dropdown">
+            <button class="user-btn dropdown-toggle" aria-label="قائمة المستخدم">
+              <div class="user-avatar">BO</div>
+              <div class="user-meta">
+                <strong>Boshra Osama</strong>
+                <span>Administrator</span>
+              </div>
+              <div class="user-caret">⌄</div>
+            </button>
+            <div class="dropdown-menu user-menu">
+              <a href="#" class="dropdown-item"><div><strong>الملف الشخصي</strong><span>إدارة معلومات الحساب</span></div></a>
+              <a href="#" class="dropdown-item"><div><strong>الإعدادات</strong><span>تفضيلات اللوحة والتنبيهات</span></div></a>
+              <a href="#" class="dropdown-item"><div><strong>تسجيل الخروج</strong><span>إنهاء الجلسة الحالية</span></div></a>
+            </div>
+          </div>
+
+          <button class="bp">مشروع جديد</button>
+        </div>
+      </header>
+
+      <section class="page-title reveal visible">
+        <div>
+          <h1>Dashboard Overview</h1>
+          <p>كل شيء منظم بشكل احترافي ومتماسك بين الـ header والـ sidebar مثل لوحات التحكم الحديثة.</p>
+        </div>
+      </section>
+
+      <section class="hero-grid">
+        <div class="hero-panel reveal visible">
+          <div class="badge">✦ Overview • Q2 2026</div>
+          <h2>منظومة إدارة <span class="ac">احترافية ومتكاملة</span><br>بنفس DNA الموقع الأساسي</h2>
+          <p>لوحة تحكم تعرض المشاريع، الأقسام، آراء العملاء، الأداء، والحالة العامة بشكل واضح وراقي، مع نفس الأسلوب الزجاجي والهوية التقنية للموقع.</p>
+          <div class="hero-actions">
+            <button class="bp">إضافة مشروع</button>
+            <button class="bo">إدارة العملاء</button>
+          </div>
+          <div class="hero-chips">
+            <span>45 مشروعًا جارٍ</span>
+            <span>26 تقييم عميل</span>
+            <span>84 مقالة منشورة</span>
+            <span>98% رضا العملاء</span>
+          </div>
+        </div>
+
+        <div class="quick-panel reveal visible">
+          <div class="mini-card"><div class="label">الطلبات الجديدة</div><div class="value">18</div><div class="sub">+6 اليوم</div></div>
+          <div class="mini-card"><div class="label">المهام الحرجة</div><div class="value">07</div><div class="sub">تحتاج متابعة</div></div>
+          <div class="mini-card"><div class="label">نسبة الإنجاز</div><div class="value">74%</div><div class="sub">عبر كل المشاريع</div></div>
+          <div class="mini-card"><div class="label">الرسائل غير المقروءة</div><div class="value">12</div><div class="sub">آخر 24 ساعة</div></div>
+        </div>
+      </section>
+
+      <section class="stats-grid">
+        <div class="stats-card reveal visible">
+          <div class="stats-head"><div class="icon">📁</div><span class="pill up">+12%</span></div>
+          <div class="stats-value">45</div>
+          <div class="stats-label">إجمالي المشاريع</div>
+          <div class="stats-foot">7 مشاريع جديدة خلال هذا الشهر</div>
+        </div>
+        <div class="stats-card reveal visible">
+          <div class="stats-head"><div class="icon">👥</div><span class="pill up">+18%</span></div>
+          <div class="stats-value">120</div>
+          <div class="stats-label">العملاء النشطون</div>
+          <div class="stats-foot">ارتفاع في الاحتفاظ بالعملاء مقارنة بالشهر الماضي</div>
+        </div>
+        <div class="stats-card reveal visible">
+          <div class="stats-head"><div class="icon">⭐</div><span class="pill up">4.9/5</span></div>
+          <div class="stats-value">98%</div>
+          <div class="stats-label">رضا العملاء</div>
+          <div class="stats-foot">متوسط تقييم ممتاز عبر التقييمات الأخيرة</div>
+        </div>
+        <div class="stats-card reveal visible">
+          <div class="stats-head"><div class="icon">📩</div><span class="pill warn">12 جديد</span></div>
+          <div class="stats-value">18</div>
+          <div class="stats-label">الرسائل الواردة</div>
+          <div class="stats-foot">4 رسائل تحتاج ردًا فوريًا</div>
+        </div>
+      </section>
+
+      <section class="row-2">
+        <div class="table-card reveal visible">
+          <div class="card-head">
+            <div>
+              <h3>المشاريع الأخيرة</h3>
+              <p>عرض سريع لحالة المشاريع الحالية ومراحل التنفيذ.</p>
+            </div>
+            <div class="filter-tabs">
+              <button class="active">الكل</button>
+              <button>نشط</button>
+              <button>تحت المراجعة</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>المشروع</th>
+                  <th>العميل</th>
+                  <th>الحالة</th>
+                  <th>التقدم</th>
+                  <th>التاريخ</th>
+                  <th>إجراء</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><div class="project-meta"><div class="project-badge">W</div><div><strong>Corporate Website</strong><br><small style="color:var(--gray)">واجهة شركة تقنية</small></div></div></td>
+                  <td>Nova Group</td>
+                  <td><span class="status active">● نشط</span></td>
+                  <td><div class="progress"><span style="width:78%"></span></div></td>
+                  <td>14 مايو 2026</td>
+                  <td><a class="action-link" href="#">عرض</a></td>
+                </tr>
+                <tr>
+                  <td><div class="project-meta"><div class="project-badge">S</div><div><strong>SaaS Dashboard</strong><br><small style="color:var(--gray)">لوحة تحكم داخلية</small></div></div></td>
+                  <td>FlowStack</td>
+                  <td><span class="status review">● مراجعة</span></td>
+                  <td><div class="progress"><span style="width:62%"></span></div></td>
+                  <td>09 مايو 2026</td>
+                  <td><a class="action-link" href="#">عرض</a></td>
+                </tr>
+                <tr>
+                  <td><div class="project-meta"><div class="project-badge">B</div><div><strong>Brand Identity</strong><br><small style="color:var(--gray)">هوية بصرية كاملة</small></div></div></td>
+                  <td>EduTech</td>
+                  <td><span class="status pending">● انتظار</span></td>
+                  <td><div class="progress"><span style="width:39%"></span></div></td>
+                  <td>04 مايو 2026</td>
+                  <td><a class="action-link" href="#">عرض</a></td>
+                </tr>
+                <tr>
+                  <td><div class="project-meta"><div class="project-badge">A</div><div><strong>AI Automation</strong><br><small style="color:var(--gray)">أتمتة خدمة العملاء</small></div></div></td>
+                  <td>FinWave</td>
+                  <td><span class="status active">● نشط</span></td>
+                  <td><div class="progress"><span style="width:86%"></span></div></td>
+                  <td>28 أبريل 2026</td>
+                  <td><a class="action-link" href="#">عرض</a></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="feedback-card reveal visible">
+          <div class="card-head">
+            <div>
+              <h3>آراء العملاء</h3>
+              <p>آخر التقييمات المضافة من العملاء.</p>
+            </div>
+            <button class="bo">كل التقييمات</button>
+          </div>
+          <div class="feedback-list">
+            <div class="feedback-card">
+              <div class="feedback-stars">★★★★★</div>
+              <p>فريق TOP TECH نقل المشروع من مجرد فكرة إلى منتج رقمي فعلي بجودة تنفيذ ممتازة وسرعة واضحة في التواصل.</p>
+              <div class="feedback-user"><div class="avatar">A</div><div><strong>أحمد المنصور</strong><span>Founder • Nova</span></div></div>
+            </div>
+            <div class="feedback-card">
+              <div class="feedback-stars">★★★★★</div>
+              <p>التنظيم داخل المشروع كان واضحًا جدًا، وكل مرحلة كانت مدروسة. النتيجة النهائية فاقت توقعاتنا من ناحية التصميم والأداء.</p>
+              <div class="feedback-user"><div class="avatar">S</div><div><strong>سارة الخالدي</strong><span>CEO • EduTech</span></div></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="row-3">
+        <div class="kanban-card reveal visible">
+          <div class="card-head">
+            <div>
+              <h3>مراحل التنفيذ</h3>
+              <p>تقسيم سريع للمهام حسب الحالة الحالية.</p>
+            </div>
+            <button class="bo">إدارة المهام</button>
+          </div>
+          <div class="kanban-columns">
+            <div class="kanban-col">
+              <h4>قيد التخطيط <span>03</span></h4>
+              <div class="task"><strong>بوابة العملاء</strong><p>تحديد نطاق المشروع وهيكل الشاشات الأساسية.</p><div class="meta"><span>Nova</span><span>16 مايو</span></div></div>
+              <div class="task"><strong>مدونة تقنية</strong><p>بناء هيكل المقالات، التصنيفات، وصفحات الأرشيف.</p><div class="meta"><span>Internal</span><span>18 مايو</span></div></div>
+            </div>
+            <div class="kanban-col">
+              <h4>قيد التنفيذ <span>04</span></h4>
+              <div class="task"><strong>لوحة تحكم SaaS</strong><p>إنهاء واجهات التحليلات وربط إدارة المشاريع.</p><div class="meta"><span>FlowStack</span><span>22 مايو</span></div></div>
+              <div class="task"><strong>هوية بصرية</strong><p>تحسين التطبيقات النهائية وتنسيق brand book.</p><div class="meta"><span>EduTech</span><span>20 مايو</span></div></div>
+            </div>
+            <div class="kanban-col">
+              <h4>جاهز للتسليم <span>02</span></h4>
+              <div class="task"><strong>Automation AI</strong><p>اختبارات نهائية قبل الإطلاق داخل بيئة العميل.</p><div class="meta"><span>FinWave</span><span>12 مايو</span></div></div>
+              <div class="task"><strong>Corporate Site</strong><p>مراجعة أخيرة على المحتوى وSEO والسرعة.</p><div class="meta"><span>Nova</span><span>11 مايو</span></div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="chart-card reveal visible">
+          <div class="card-head">
+            <div>
+              <h3>الأداء العام</h3>
+              <p>ملخص بصري للزيارات والتحويلات والتفاعل.</p>
+            </div>
+            <button class="bo">عرض التقرير</button>
+          </div>
+          <div class="chart-panel">
+            <div class="chart-box">
+              <div class="bars">
+                <div class="bar" style="height:58%" data-value="58k"></div>
+                <div class="bar" style="height:72%" data-value="72k"></div>
+                <div class="bar" style="height:65%" data-value="65k"></div>
+                <div class="bar" style="height:88%" data-value="88k"></div>
+                <div class="bar" style="height:94%" data-value="94k"></div>
+                <div class="bar" style="height:78%" data-value="78k"></div>
+              </div>
+              <div class="bar-labels">
+                <span>يناير</span><span>فبراير</span><span>مارس</span><span>أبريل</span><span>مايو</span><span>يونيو</span>
+              </div>
+            </div>
+            <div class="side-metrics">
+              <div class="metric"><div class="value">+147%</div><div class="label">نمو الظهور العضوي</div><div class="trend">↗ مقارنة بالربع السابق</div></div>
+              <div class="metric"><div class="value">4.2x</div><div class="label">عائد الحملات</div><div class="trend">↗ أداء مستقر</div></div>
+              <div class="metric"><div class="value">98/100</div><div class="label">مستوى الأداء التقني</div><div class="trend">↗ ضمن المستوى الممتاز</div></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    $(function(){
+      const savedTheme = localStorage.getItem('theme');
+
+      function applyTheme(mode){
+        if(mode === 'light'){
+          $('body').addClass('light-mode');
+          $('#themeToggle').text('☀️');
+        } else {
+          $('body').removeClass('light-mode');
+          $('#themeToggle').text('🌙');
+        }
+      }
+
+      if(savedTheme){
+        applyTheme(savedTheme);
+      } else {
+        applyTheme(window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+      }
+
+      $('#themeToggle').on('click', function(){
+        const next = $('body').hasClass('light-mode') ? 'dark' : 'light';
+        applyTheme(next);
+        localStorage.setItem('theme', next);
+      });
+
+      $('.dropdown-toggle').on('click', function(e){
+        e.stopPropagation();
+        const parent = $(this).closest('.dropdown');
+        $('.dropdown').not(parent).removeClass('open');
+        parent.toggleClass('open');
+      });
+
+      $(document).on('click', function(){
+        $('.dropdown').removeClass('open');
+      });
+
+      $('.dropdown-menu').on('click', function(e){
+        e.stopPropagation();
+      });
+
+      function rev(){
+        $('.reveal').each(function(){
+          if($(this)[0].getBoundingClientRect().top < window.innerHeight - 40){
+            $(this).addClass('visible');
+          }
+        });
+      }
+      $(window).on('scroll', rev);
+      rev();
+
+      $('.filter-tabs button').on('click', function(){
+        $(this).siblings().removeClass('active');
+        $(this).addClass('active');
+      });
+    });
+  </script>
+</body>
+</html>
